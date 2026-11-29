@@ -13,19 +13,8 @@ if (typeof gsap !== "undefined") {
   );
 }
 
-var smoother = window.smoother || undefined;
-if (!window.smoother && document.querySelector("#smooth-wrapper") && document.querySelector("#smooth-content")) {
-  smoother = ScrollSmoother.create({
-    wrapper: "#smooth-wrapper",
-    content: "#smooth-content",
-    smooth: 1.4, // Buttery smooth mouse wheel scrolling (seconds to catch up)
-    effects: true,
-    smoothTouch: 0.1,
-    normalizeScroll: false
-  });
-  window.smoother = smoother;
-  window.dispatchEvent(new CustomEvent("smootherReady", { detail: smoother }));
-}
+var smoother;
+var homeSplits = [];
 
 // ------------------------------------ [ GSAP Headings SplitText Animation (Brevon Style) ]
 function initHeadingAnimations() {
@@ -71,6 +60,7 @@ function initHeadingAnimations() {
       linesClass: "split-line"
     });
 
+    homeSplits.push(split);
     gsap.set(split.chars, {
       opacity: 0.3,
       x: -7
@@ -123,6 +113,7 @@ function initSelfIntroScrollAnimation() {
     charsClass: "intro-char"
   });
 
+  homeSplits.push(split);
   gsap.set(split.chars, { opacity: 0.15 });
 
   const tl = gsap.timeline({
@@ -155,8 +146,7 @@ function finishLoader() {  $(".ra-preloader, .preloader").addClass("loaded").cs
   });
   setTimeout(function () {
     $(".ra-preloader, .preloader").fadeOut(200, function () {
-      initHeadingAnimations();
-      initSelfIntroScrollAnimation();      if (typeof ScrollSmoother !== "undefined" && window.smoother) {
+      if (typeof ScrollSmoother !== "undefined" && window.smoother) {
         window.smoother.refresh();
       }
       if (typeof ScrollTrigger !== "undefined") {
@@ -166,18 +156,7 @@ function finishLoader() {  $(".ra-preloader, .preloader").addClass("loaded").cs
   }, 100);
 }
 
-if (document.readyState === "complete" || document.readyState === "interactive") {
-  finishLoader();
-} else {
-  $(window).on("load", finishLoader);
-}
-
-$(document).ready(function () {  setTimeout(function () {
-    initHeadingAnimations();
-    initSelfIntroScrollAnimation();    ScrollTrigger.refresh();
-  }, 300);
-
-  // Load More Projects Handler
+$(document).ready(function () {  // Load More Projects Handler
   $("#loadMoreProjects").on("click", function (e) {
     e.preventDefault();
     const $btn = $(this);
@@ -214,15 +193,6 @@ $(window).on("scroll", function () {
   const scrollTop = parseInt($(this).scrollTop(), 10) || (smoother ? Math.round(smoother.scrollTop()) : 0);
   updateHeaderState(scrollTop);
 });
-
-if (smoother) {
-  ScrollTrigger.create({
-    start: 20,
-    onUpdate: (self) => {
-      updateHeaderState(self.scroll());
-    }
-  });
-}
 
 // ------------------------------------ [ menu open close ]
 // Menu Open
@@ -349,69 +319,8 @@ $(document).on("click", "a[href*='index.html']", function (e) {
   });
 })();
 
-//  ------------------------- Testimonial Design
-if ($('.ra-testimonial-detail, .testimonial-detail').length) {
-  $('.ra-testimonial-detail, .testimonial-detail').slick({
-    centerMode: true,
-    centerPadding: '0px',
-    slidesToShow: 1,
-    dots: true,
-    arrows: false,
-    autoplay: true,
-    speed: 800,
-
-    customPaging: function (slider, i) {
-      return '<button type="button"></button>';
-    },
-  });
-}
-
-/*----------------------- Blog Slider -----------------------------*/
-if ($(".blog-leage").length) {
-  $(".blog-leage").slick({
-    centerMode: false,
-    slidesToShow: 5,
-    slidesToScroll: 1,
-    dots: false,
-    arrows: false,
-    autoplay: true,
-    speed: 800,
-
-    responsive: [
-      {
-        breakpoint: 1500,
-        settings: {
-          slidesToShow: 4,
-          slidesToScroll: 1
-        }
-      },
-      {
-        breakpoint: 992,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 1
-        }
-      },
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 1
-        }
-      },
-      {
-        breakpoint: 576,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1
-        }
-      }
-    ]
-  });
-}
-
 /*----------------------- Whole Page Scrolling Animation -----------------------------*/
-(function ($) {
+function observeHomeReveals() {
   "use strict";
   const elements = document.querySelectorAll(
     ".fade_up, .fade_down, .zoom_in, .zoom_out, .fade_right, .fade_left, .flip_left, .flip_right, .flip_up, .flip_down"
@@ -434,13 +343,129 @@ if ($(".blog-leage").length) {
     elements.forEach(function (el) {
       observer.observe(el);
     });
+    return observer;
 
   } else {
     elements.forEach(function (el) {
       el.classList.add("show");
     });
   }
-})(jQuery);
+}
+
+
+// Home owns the scrolling instance and DOM-bound animations for each route visit.
+window.initHomePage = function () {
+  const wrapper = document.querySelector("#smooth-wrapper");
+  const content = document.querySelector("#smooth-content");
+  if (!wrapper || !content) return function () {};
+
+  const splits = [];
+  homeSplits = splits;
+  const context = gsap.context(function () {
+    smoother = ScrollSmoother.create({
+      wrapper: wrapper,
+      content: content,
+      smooth: 1.4,
+      effects: true,
+      smoothTouch: 0.1,
+      normalizeScroll: false
+    });
+    window.smoother = smoother;
+    $header = $("[data-header]");
+    window.dispatchEvent(new CustomEvent("smootherReady", { detail: smoother }));
+    initHeadingAnimations();
+    initSelfIntroScrollAnimation();
+    ScrollTrigger.create({
+      start: 20,
+      onUpdate: function (self) { updateHeaderState(self.scroll()); }
+    });
+  });
+  const instance = smoother;
+  const observer = observeHomeReveals();
+
+  if ($('.ra-testimonial-detail, .testimonial-detail').length) {
+    $('.ra-testimonial-detail, .testimonial-detail').slick({
+      centerMode: true,
+      centerPadding: '0px',
+      slidesToShow: 1,
+      dots: true,
+      arrows: false,
+      autoplay: true,
+      speed: 800,
+
+      customPaging: function (slider, i) {
+        return '<button type="button"></button>';
+      },
+    });
+  }
+
+  /*----------------------- Blog Slider -----------------------------*/
+  if ($(".blog-leage").length) {
+    $(".blog-leage").slick({
+      centerMode: false,
+      slidesToShow: 5,
+      slidesToScroll: 1,
+      dots: false,
+      arrows: false,
+      autoplay: true,
+      speed: 800,
+
+      responsive: [
+        {
+          breakpoint: 1500,
+          settings: {
+            slidesToShow: 4,
+            slidesToScroll: 1
+          }
+        },
+        {
+          breakpoint: 992,
+          settings: {
+            slidesToShow: 2,
+            slidesToScroll: 1
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 2,
+            slidesToScroll: 1
+          }
+        },
+        {
+          breakpoint: 576,
+          settings: {
+            slidesToShow: 1,
+            slidesToScroll: 1
+          }
+        }
+      ]
+    });
+  }
+
+
+  finishLoader();
+  const refresh = function () {
+    if (content.isConnected && window.smoother === instance) instance.refresh();
+  };
+  window.addEventListener("load", refresh);
+  content.addEventListener("load", refresh, true);
+  const refreshTimer = setTimeout(refresh, 300);
+  refresh();
+
+  return function () {
+    clearTimeout(refreshTimer);
+    window.removeEventListener("load", refresh);
+    content.removeEventListener("load", refresh, true);
+    observer?.disconnect();
+    $(content).find(".slick-initialized").slick("unslick");
+    context.revert();
+    splits.forEach(function (split) { split.revert(); });
+    instance.kill();
+    if (window.smoother === instance) window.smoother = undefined;
+    if (smoother === instance) smoother = undefined;
+  };
+};
 
 /*----------------------- Services Blog  Open popup -----------------------------*/
 (function ($) {
@@ -557,7 +582,7 @@ document.querySelectorAll('.ra-logos-data, .logos-data').forEach(function (logos
 
 /*------------------------------------- Safe Static Form Intercept -------------------------------------*/
 $(document).ready(function () {
-  $(".ra-main-contact, .main-contact").on("submit", function (e) {
+  $(".main-contact").not(".ra-main-contact, [data-cms-inquiry]").on("submit", function (e) {
     e.preventDefault();
     const name = $(this).find('input[name="username"], input[name="Name"]').val() || "";
     const email = $(this).find('input[name="email"], input[name="Email"]').val() || "";

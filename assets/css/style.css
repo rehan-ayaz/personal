@@ -3025,9 +3025,9 @@ footer.ra-footer-data, footer.footer-data {
     z-index: 20;
 }
 .ra-footer-descr, .footer-descr {
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 400;
-    line-height: 36px;
+    line-height: 1.4rem;
     color: var(--text-color);
 }
 .ra-social-design-footer, .social-design-footer {
@@ -3066,9 +3066,9 @@ footer.ra-footer-data, footer.footer-data {
     width: 100%;
 }
 .ra-copy-right, .copy-right {
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 500;
-    line-height: 36px;
+    line-height: 1.4rem;
     color: var(--text-color);
 }
 .ra-data-copy, .data-copy {

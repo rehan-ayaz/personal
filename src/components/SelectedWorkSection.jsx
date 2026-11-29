@@ -2,9 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import ButtonLabel from "./ButtonLabel";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { projects } from "../data/portfolioData";
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
+
 
 export default function SelectedWorkSection() {
+  const copy = useSiteSection('SelectedWorkSection');
+  const { projects } = useSiteContent();
   const spacerRef = useRef(null);
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
@@ -191,7 +194,7 @@ export default function SelectedWorkSection() {
         className="relative w-full min-h-screen max-md:overflow-visible md:min-h-dvh md:h-dvh md:overflow-hidden"
       >
         <div id="project" style={{ position: "absolute", top: 0, left: 0 }} />
-        <div className="work-viewport-outer">
+        <div id="projects" className="work-viewport-outer">
           <div className="work-viewport-inner">
             <div className="work-viewport-center">
               <div ref={trackRef} className="work-track">
@@ -199,15 +202,15 @@ export default function SelectedWorkSection() {
                 <div className="title-pinned-block">
                   <div className="title-block">
                     <h2 className="section-main-heading">
-                      Selected work <br />&amp; explorations
+                      {copy.textSelectedWork}<br />{copy.textExplorations}
                     </h2>
                     <div className="button_wrapper">
                       <a
                         className="btn button-text btn-main" data-button-motion
-                        href="/projects"
+                        href={copy.linkProjects}
                         style={{ textDecoration: "none" }}
                       >
-                        <ButtonLabel>Explore All Work</ButtonLabel>
+                        <ButtonLabel>{copy.textExploreAllWork}</ButtonLabel>
                       </a>
                     </div>
                   </div>
@@ -254,15 +257,15 @@ export default function SelectedWorkSection() {
                   <div className="js-work-card-inner w-100 h-100 d-flex align-items-center justify-content-center">
                     <div className="cta-final-card">
                       <h3 className="cta-final-heading text-center mx-auto">
-                        Discover our complete digital experiences.
+                        {copy.textDiscoverOurCompleteDigitalExperiences}
                       </h3>
                       <div className="button_wrapper text-center mx-auto">
                         <a
-                          href="/projects"
+                          href={copy.linkProjects}
                           className="btn button-text btn-main cta-final-btn" data-button-motion
                           style={{ textDecoration: "none" }}
                         >
-                          <ButtonLabel>View All Projects &rarr;</ButtonLabel>
+                          <ButtonLabel>{copy.textViewAllProjects}</ButtonLabel>
                         </a>
                       </div>
                     </div>

@@ -608,7 +608,7 @@
     }
     .ra-copy-right, .copy-right {
         font-size: 18px;
-        line-height: 28px;
+        line-height: 1.4rem;
     }
     .image-top-data-test-right-bttom {
         display: none;
@@ -921,8 +921,8 @@
         height: 48px;
     }
     .ra-footer-descr, .footer-descr {
-        font-size: 20px;
-        line-height: 32px;
+        font-size: 18px;
+        line-height: 1.4rem;
         text-align: center;
     }
     .ra-social-design-footer, .social-design-footer {
@@ -1162,7 +1162,7 @@
     }
     .ra-footer-descr, .footer-descr {
         font-size: 16px;
-        line-height: 24px;
+        line-height: 1.4rem;
         text-align: center;
     }
     .ra-social-design-footer, .social-design-footer {

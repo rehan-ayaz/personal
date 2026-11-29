@@ -4,8 +4,11 @@
  * matching the bespoke luxury portfolio design system of rehanayaz.com.
  */
 import React, { useEffect, useRef } from 'react';
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 export default function PrivacyModal({ isOpen, onClose }) {
+  const copy = useSiteSection('PrivacyModal');
+  const profile = useSiteContent().personalInfo;
   const modalContentRef = useRef(null);
 
   // Background Scroll-Lock & Keyboard / Window Event Listeners
@@ -73,19 +76,19 @@ export default function PrivacyModal({ isOpen, onClose }) {
           <div className="ra-terms-header-meta">
             <span className="ra-terms-badge">
               <span className="ra-terms-badge-dot" />
-              Privacy &amp; Data Protection
+              {copy.textPrivacyDataProtection}
             </span>
             <span className="ra-terms-read-time">
-              <i className="ri-time-line" /> ~3 min read
+              <i className="ri-time-line" />{copy.text3MinRead}
             </span>
           </div>
           <div className="ra-terms-header-actions">
-            <span className="ra-terms-esc-hint">ESC</span>
+            <span className="ra-terms-esc-hint">{copy.textEsc}</span>
             <button
               type="button"
               className="ra-terms-close-btn"
               onClick={onClose}
-              aria-label="Close Privacy Policy popup"
+              aria-label={copy.textClosePrivacyPolicyPopup}
             >
               <i className="ri-close-line" />
             </button>
@@ -96,16 +99,16 @@ export default function PrivacyModal({ isOpen, onClose }) {
         <div className="ra-terms-body">
           {/* Hero Section */}
           <div className="ra-terms-hero">
-            <h2 className="ra-terms-title" id="privacy-modal-title">Privacy Policy</h2>
+            <h2 className="ra-terms-title" id="privacy-modal-title">{copy.textPrivacyPolicy}</h2>
             <div className="ra-terms-updated">
               <i className="ri-calendar-check-line" />
-              Last updated: November 07, 2026
+              {copy.textLastUpdatedNovember072026}
             </div>
             <p className="ra-terms-intro-p">
-              Welcome to <strong>Rehan Ayaz</strong> (<a href="https://rehanayaz.com" target="_blank" rel="noopener noreferrer" style={{ color: '#00C2FF', textDecoration: 'none' }}>rehanayaz.com</a>). This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website or use our freelance web development and digital services.
+              {copy.textWelcomeTo}<strong>{copy.textRehanAyaz}</strong>{copy.textundefined}<a href={copy.linkHttpsRehanayazCom} target="_blank" rel="noopener noreferrer" style={{ color: '#00C2FF', textDecoration: 'none' }}>{copy.textRehanayazCom}</a>{copy.multilineThisPrivacyPolicyExplainsHowWe}
             </p>
             <div className="ra-terms-callout">
-              <strong>Consent Agreement:</strong> By accessing our website or engaging our services, you agree to the collection and use of information in accordance with this policy.
+              <strong>{copy.textConsentAgreement}</strong>{copy.multilineByAccessingOurWebsiteOrEngaging}
             </div>
           </div>
 
@@ -114,38 +117,38 @@ export default function PrivacyModal({ isOpen, onClose }) {
             {/* Section 1 */}
             <div className="ra-terms-section-block">
               <div className="ra-terms-sec-header">
-                <span className="ra-terms-num">01.</span>
-                <h3 className="ra-terms-sec-title">Information We Collect</h3>
+                <span className="ra-terms-num">{copy.text01}</span>
+                <h3 className="ra-terms-sec-title">{copy.textInformationWeCollect}</h3>
               </div>
               <p className="ra-terms-feature-body">
-                We may collect personal information that you voluntarily provide to us when you express an interest in obtaining our services, fill out contact or project inquiry forms, or communicate with us. This may include:
+                {copy.multilineWeMayCollectPersonalInformationThat}
               </p>
               <div className="ra-terms-def-grid">
                 <div className="ra-terms-def-card">
                   <div className="ra-terms-def-term">
-                    <h4>Personal &amp; Contact Details</h4>
-                    <span className="ra-terms-def-tag">Direct</span>
+                    <h4>{copy.textPersonalContactDetails}</h4>
+                    <span className="ra-terms-def-tag">{copy.textDirect}</span>
                   </div>
                   <p className="ra-terms-def-desc">
-                    Full name, email address (e.g., hello@rehanayaz.com), phone/WhatsApp number, and business details.
+                    {copy.textFullNameEmailAddressEG}
                   </p>
                 </div>
                 <div className="ra-terms-def-card">
                   <div className="ra-terms-def-term">
-                    <h4>Project Requirements</h4>
-                    <span className="ra-terms-def-tag">Scope</span>
+                    <h4>{copy.textProjectRequirements}</h4>
+                    <span className="ra-terms-def-tag">{copy.textScope}</span>
                   </div>
                   <p className="ra-terms-def-desc">
-                    Information regarding your web development needs, branding assets, content, design preferences, and budget.
+                    {copy.multilineInformationRegardingYourWebDevelopmentNeeds}
                   </p>
                 </div>
                 <div className="ra-terms-def-card">
                   <div className="ra-terms-def-term">
-                    <h4>Technical Data</h4>
-                    <span className="ra-terms-def-tag">Automated</span>
+                    <h4>{copy.textTechnicalData}</h4>
+                    <span className="ra-terms-def-tag">{copy.textAutomated}</span>
                   </div>
                   <p className="ra-terms-def-desc">
-                    Standard log data collected automatically when visiting the site, such as your IP address, browser type, device information, and pages visited.
+                    {copy.multilineStandardLogDataCollectedAutomaticallyWhen}
                   </p>
                 </div>
               </div>
@@ -154,47 +157,47 @@ export default function PrivacyModal({ isOpen, onClose }) {
             {/* Section 2 */}
             <div className="ra-terms-section-block">
               <div className="ra-terms-sec-header">
-                <span className="ra-terms-num">02.</span>
-                <h3 className="ra-terms-sec-title">How We Use Your Information</h3>
+                <span className="ra-terms-num">{copy.text02}</span>
+                <h3 className="ra-terms-sec-title">{copy.textHowWeUseYourInformation}</h3>
               </div>
               <p className="ra-terms-feature-body">
-                We use the information we collect for the following specific purposes:
+                {copy.textWeUseTheInformationWeCollect}
               </p>
               <div className="ra-terms-feature-cards">
                 <div className="ra-terms-feature-card">
                   <div className="ra-terms-feature-head">
                     <span className="ra-terms-feature-icon"><i className="ri-chat-1-line" /></span>
-                    Client Communication
+                    {copy.textClientCommunication}
                   </div>
                   <p className="ra-terms-feature-body">
-                    To communicate with you regarding project inquiries, proposals, and development updates.
+                    {copy.textToCommunicateWithYouRegardingProject}
                   </p>
                 </div>
                 <div className="ra-terms-feature-card">
                   <div className="ra-terms-feature-head">
                     <span className="ra-terms-feature-icon"><i className="ri-code-s-slash-line" /></span>
-                    Project Delivery &amp; Solutions
+                    {copy.textProjectDeliverySolutions}
                   </div>
                   <p className="ra-terms-feature-body">
-                    To deliver custom web development, WordPress specialization, and digital solutions as agreed upon.
+                    {copy.textToDeliverCustomWebDevelopmentWordpress}
                   </p>
                 </div>
                 <div className="ra-terms-feature-card">
                   <div className="ra-terms-feature-head">
                     <span className="ra-terms-feature-icon"><i className="ri-bill-line" /></span>
-                    Administrative &amp; Milestone Notices
+                    {copy.textAdministrativeMilestoneNotices}
                   </div>
                   <p className="ra-terms-feature-body">
-                    To send administrative information, such as invoices, project milestones, and support updates.
+                    {copy.textToSendAdministrativeInformationSuchAs}
                   </p>
                 </div>
                 <div className="ra-terms-feature-card">
                   <div className="ra-terms-feature-head">
                     <span className="ra-terms-feature-icon"><i className="ri-speed-up-line" /></span>
-                    Experience &amp; Performance
+                    {copy.textExperiencePerformance}
                   </div>
                   <p className="ra-terms-feature-body">
-                    To improve our website performance, user experience, and service offerings.
+                    {copy.textToImproveOurWebsitePerformanceUser}
                   </p>
                 </div>
               </div>
@@ -203,27 +206,27 @@ export default function PrivacyModal({ isOpen, onClose }) {
             {/* Section 3 */}
             <div className="ra-terms-section-block">
               <div className="ra-terms-sec-header">
-                <span className="ra-terms-num">03.</span>
-                <h3 className="ra-terms-sec-title">Data Sharing &amp; Disclosure</h3>
+                <span className="ra-terms-num">{copy.text03}</span>
+                <h3 className="ra-terms-sec-title">{copy.textDataSharingDisclosure}</h3>
               </div>
               <p className="ra-terms-feature-body mb-2">
-                We respect your privacy and <strong>do not sell, trade, or rent</strong> your personal information to third parties. We may share information only under the following circumstances:
+                {copy.textWeRespectYourPrivacyAnd}<strong>{copy.textDoNotSellTradeOrRent}</strong>{copy.multilineYourPersonalInformationToThirdParties}
               </p>
               <div className="ra-terms-payment-grid">
                 <div className="ra-terms-payment-box">
                   <span className="ra-terms-payment-badge intl">
-                    <i className="ri-cloud-line" /> Service Providers
+                    <i className="ri-cloud-line" />{copy.textServiceProviders}
                   </span>
                   <p className="ra-terms-feature-body">
-                    Trusted third-party tools and hosting providers (such as Hostinger, Google Workspace, and secure payment gateways) strictly necessary to operate our website and deliver our services.
+                    {copy.multilineTrustedThirdPartyToolsAndHosting}
                   </p>
                 </div>
                 <div className="ra-terms-payment-box">
                   <span className="ra-terms-payment-badge local">
-                    <i className="ri-scales-line" /> Legal Obligations
+                    <i className="ri-scales-line" />{copy.textLegalObligations}
                   </span>
                   <p className="ra-terms-feature-body">
-                    If required to do so by applicable laws, court orders, regulations, or enforceable legal processes in Pakistan.
+                    {copy.multilineIfRequiredToDoSoBy}
                   </p>
                 </div>
               </div>
@@ -232,16 +235,16 @@ export default function PrivacyModal({ isOpen, onClose }) {
             {/* Section 4 */}
             <div className="ra-terms-section-block">
               <div className="ra-terms-sec-header">
-                <span className="ra-terms-num">04.</span>
-                <h3 className="ra-terms-sec-title">Data Security</h3>
+                <span className="ra-terms-num">{copy.text04}</span>
+                <h3 className="ra-terms-sec-title">{copy.textDataSecurity}</h3>
               </div>
               <div className="ra-terms-feature-card">
                 <div className="ra-terms-feature-head">
                   <span className="ra-terms-feature-icon"><i className="ri-lock-password-line" /></span>
-                  Technical &amp; Organizational Safeguards
+                  {copy.textTechnicalOrganizationalSafeguards}
                 </div>
                 <p className="ra-terms-feature-body">
-                  We implement appropriate technical and organizational security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. However, please note that no method of transmission over the internet or electronic storage is 100% secure.
+                  {copy.multilineWeImplementAppropriateTechnicalAndOrganizational}
                 </p>
               </div>
             </div>
@@ -249,16 +252,16 @@ export default function PrivacyModal({ isOpen, onClose }) {
             {/* Section 5 */}
             <div className="ra-terms-section-block">
               <div className="ra-terms-sec-header">
-                <span className="ra-terms-num">05.</span>
-                <h3 className="ra-terms-sec-title">Your Data Protection Rights</h3>
+                <span className="ra-terms-num">{copy.text05}</span>
+                <h3 className="ra-terms-sec-title">{copy.textYourDataProtectionRights}</h3>
               </div>
               <div className="ra-terms-feature-card">
                 <div className="ra-terms-feature-head">
                   <span className="ra-terms-feature-icon"><i className="ri-user-settings-line" /></span>
-                  Access, Correction &amp; Deletion
+                  {copy.textAccessCorrectionDeletion}
                 </div>
                 <p className="ra-terms-feature-body">
-                  Depending on your location, you have rights regarding your personal information, including the right to access, correct, or request the deletion of any personal data we hold about you. To exercise these rights, you can contact us directly.
+                  {copy.multilineDependingOnYourLocationYouHave}
                 </p>
               </div>
             </div>
@@ -266,12 +269,12 @@ export default function PrivacyModal({ isOpen, onClose }) {
             {/* Section 6 */}
             <div className="ra-terms-section-block">
               <div className="ra-terms-sec-header">
-                <span className="ra-terms-num">06.</span>
-                <h3 className="ra-terms-sec-title">Changes to This Privacy Policy</h3>
+                <span className="ra-terms-num">{copy.text06}</span>
+                <h3 className="ra-terms-sec-title">{copy.textChangesToThisPrivacyPolicy}</h3>
               </div>
               <div className="ra-terms-feature-card">
                 <p className="ra-terms-feature-body">
-                  We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. We encourage you to review this policy periodically.
+                  {copy.multilineWeMayUpdateThisPrivacyPolicy}
                 </p>
               </div>
             </div>
@@ -279,11 +282,11 @@ export default function PrivacyModal({ isOpen, onClose }) {
             {/* Section 7 */}
             <div className="ra-terms-section-block">
               <div className="ra-terms-sec-header">
-                <span className="ra-terms-num">07.</span>
-                <h3 className="ra-terms-sec-title">Contact Us</h3>
+                <span className="ra-terms-num">{copy.text07}</span>
+                <h3 className="ra-terms-sec-title">{copy.textContactUs}</h3>
               </div>
               <p className="ra-terms-feature-body">
-                If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us directly:
+                {copy.multilineIfYouHaveAnyQuestionsConcerns}
               </p>
               <div className="ra-terms-contact-grid">
                 <div className="ra-terms-contact-card">
@@ -291,9 +294,9 @@ export default function PrivacyModal({ isOpen, onClose }) {
                     <i className="ri-mail-send-line" />
                   </div>
                   <div className="ra-terms-contact-info">
-                    <span className="ra-terms-contact-label">Official Email</span>
-                    <a href="mailto:hello@rehanayaz.com" className="ra-terms-contact-val">
-                      hello@rehanayaz.com
+                    <span className="ra-terms-contact-label">{copy.textOfficialEmail}</span>
+                    <a href={('mailto:' + profile.email)} className="ra-terms-contact-val">
+                      {(profile.email)}
                     </a>
                   </div>
                 </div>
@@ -303,14 +306,14 @@ export default function PrivacyModal({ isOpen, onClose }) {
                     <i className="ri-whatsapp-line" />
                   </div>
                   <div className="ra-terms-contact-info">
-                    <span className="ra-terms-contact-label">Phone / WhatsApp</span>
+                    <span className="ra-terms-contact-label">{copy.textPhoneWhatsapp}</span>
                     <a
-                      href="https://wa.me/923260735090"
+                      href={(profile.whatsappUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="ra-terms-contact-val"
                     >
-                      +92 326 0735090
+                      {(profile.phone)}
                     </a>
                   </div>
                 </div>

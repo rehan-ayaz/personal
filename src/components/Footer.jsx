@@ -6,8 +6,12 @@
  */
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useSiteSection } from '../data/SiteContent.jsx';
 
 export default function Footer(props) {
+  const copy = useSiteSection('Footer');
+  const menuLeft = copy.listMenuleft;
+  const menuRight = copy.listMenuright;
   return (
     <>
       {/* ==================== [ Footer section start ] ==================== */}
@@ -16,34 +20,26 @@ export default function Footer(props) {
           <div className="row minxsedser align-items-center mb-4">
             <div className="col-lg-6 col-md-12 col-sm-12">
               <div className="ra-footer-text footer-text">
-                <h2 className="ra-second-heading second-heading text-start">Helping Start-Ups Scale &amp; Grow.</h2>
-                <p className="ra-footer-descr footer-descr micketd mosko text-start">
-                  Professional Web Developer &amp; WordPress Specialist available for new projects, remote collaborations, and long-term partnerships. Feel free to reach out anytime.
+                <h2 className="ra-second-heading second-heading text-start">{copy.textHelpingStartUpsScaleGrow}</h2>
+                <p className="ra-footer-descr footer-descr micketd mosko text-start" style={{ fontSize: '18px', lineHeight: '1.4rem' }}>
+                  {copy.multilineProfessionalWebDeveloperWordpressSpecialistAvailable}
                 </p>
               </div>
             </div>
             <div className="col-lg-6 col-md-12 col-sm-12">
               <div className="meantioned">
                 <ul className="one-left">
-                  <li><Link to="/" className="page-link-data">Home</Link></li>
-                  <li><Link to="/about" className="page-link-data">About Me</Link></li>
-                  <li><Link to="/services" className="page-link-data">Services</Link></li>
-                  <li><Link to="/projects" className="page-link-data">Projects</Link></li>
-                  <li><Link to="/blog" className="page-link-data">Blog</Link></li>
+                  {menuLeft.map(({ href, label }, index) => <li key={index}><Link to={href} className="page-link-data">{label}</Link></li>)}
                 </ul>
                 <ul className="one-left">
-                  <li><Link to="/resume" className="page-link-data">Resume / CV</Link></li>
-                  <li><Link to="/pricing" className="page-link-data">Pricing Plans</Link></li>
-                  <li><Link to="/testimonials" className="page-link-data">Testimonials</Link></li>
-                  <li><Link to="/faq" className="page-link-data">FAQs</Link></li>
-                  <li><Link to="/contact" className="page-link-data">Contact Me</Link></li>
+                  {menuRight.map(({ href, label }, index) => <li key={index}><Link to={href} className="page-link-data">{label}</Link></li>)}
                 </ul>
               </div>
             </div>
           </div>
 
           <div className="ra-created-data created-data pt-4" style={{ borderTop: '1px solid var(--princing-box-border)' }}>
-            <p className="ra-copy-right copy-right mb-0">&copy; 2026 Rehan Ayaz. All Rights Reserved.</p>
+            <p className="ra-copy-right copy-right mb-0" style={{ fontSize: '18px', lineHeight: '1.4rem' }}>{copy.text2026RehanAyazAllRightsReserved}</p>
             <div className="ra-data-copy data-copy">
               <button
                 type="button"
@@ -56,9 +52,10 @@ export default function Footer(props) {
                   }
                 }}
                 className="ra-copy-right copy-right ra-terms-link-btn"
-                aria-label="Open Terms and Conditions"
+                style={{ fontSize: '18px', lineHeight: '1.4rem' }}
+                aria-label={copy.textOpenTermsAndConditions}
               >
-                Terms and Conditions
+                {copy.textTermsAndConditions}
               </button>
               <button
                 type="button"
@@ -71,9 +68,10 @@ export default function Footer(props) {
                   }
                 }}
                 className="ra-copy-right copy-right ra-terms-link-btn"
-                aria-label="Open Privacy Policy"
+                style={{ fontSize: '18px', lineHeight: '1.4rem' }}
+                aria-label={copy.textOpenPrivacyPolicy}
               >
-                Privacy Policy
+                {copy.textPrivacyPolicy}
               </button>
             </div>
           </div>
@@ -81,9 +79,9 @@ export default function Footer(props) {
 
         <div className="ra-bran-stark bran-stark">
           <div className="ra-data-round-image data-round-image" style={{ left: "54.2%", top: "50%", transform: "translate(-50%, -50%)" }}>
-            <img src="/assets/images/about/right-round.png" alt="" loading="lazy" decoding="async" />
+            <img src={copy.mediaRightRoundPng} alt="" loading="lazy" decoding="async" />
           </div>
-          <img src="/assets/images/contact/Bran.png" alt="Rehan Ayaz" className="ra-bran-stark-img bran-stark-img" loading="lazy" decoding="async" />
+          <img src={copy.mediaRehanAyaz} alt={copy.textRehanAyaz} className="ra-bran-stark-img bran-stark-img" loading="lazy" decoding="async" />
         </div>
       </footer>
     </>

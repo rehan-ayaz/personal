@@ -13,11 +13,13 @@ import ButtonLabel from "../components/ButtonLabel";
 import { Link } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
 import ContactCtaSection from '../components/ContactCtaSection';
-import { projects, personalInfo } from '../data/portfolioData';
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
-const categories = ['All', ...new Set(projects.map((project) => project.group))];
 
 export default function ProjectsPage() {
+  const copy = useSiteSection('ProjectsPage');
+  const { projects, personalInfo } = useSiteContent();
+  const categories = ['All', ...new Set(projects.map((project) => project.group))];
   const [activeCategory, setActiveCategory] = useState('All');
 
   const filteredProjects =
@@ -45,10 +47,10 @@ export default function ProjectsPage() {
 
   return (
     <InnerPageLayout
-      title="Projects"
-      breadcrumb="Projects"
-      seoTitle="Projects & Portfolio - Case Studies & Live Deliverables | Rehan Ayaz"
-      seoDesc="Explore Rehan Ayaz’s portfolio of Figma-to-WordPress builds, e-commerce stores, corporate websites, and online learning platforms."
+      title={copy.textProjects}
+      breadcrumb={copy.textProjects}
+      seoTitle={copy.textProjectsPortfolioCaseStudiesLiveDeliverables}
+      seoDesc={copy.multilineExploreRehanAyazSPortfolioOf}
       canonicalPath="/projects"
       schema={projectListSchema}
     >
@@ -58,15 +60,14 @@ export default function ProjectsPage() {
           <div className="row project-top align-items-center mb-4">
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="title-design">
-                <h2 className="second-heading mb-0 fade_down">Our Recent Projects.</h2>
-                <img src="/assets/images/about/round-shape.png" alt="round-shape" loading="lazy" />
+                <h2 className="second-heading mb-0 fade_down">{copy.textOurRecentProjects}</h2>
+                <img src={copy.mediaRoundShape} alt={copy.textRoundShape} loading="lazy" />
               </div>
             </div>
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="data-left">
                 <p className="heading fade_down m-0">
-                  See how I turned Figma designs into WordPress sites, built online stores, and
-                  developed websites for businesses and online learning.
+                  {copy.multilineSeeHowITurnedFigmaDesigns}
                 </p>
               </div>
             </div>
@@ -106,7 +107,7 @@ export default function ProjectsPage() {
                     >
                       <div className="number-of-project">
                         <p>{paddedNum}</p>
-                        <img src="/assets/images/project/Arrow.png" alt="Arrow" />
+                        <img src={copy.mediaArrow} alt={copy.textArrow} />
                       </div>
                       <div className="name-project">
                         <h3 className="mb-2">{project.title}</h3>

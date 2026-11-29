@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSiteSection } from '../data/SiteContent.jsx';
 
 /**
  * @file MarqueeRibbon.jsx
@@ -6,27 +7,10 @@ import React from 'react';
  * Features continuous auto-scrolling skill & capability pills with decorative flower dividers.
  */
 export default function MarqueeRibbon() {
-  const track1 = [
-    'Web Development',
-    'WordPress & WooCommerce',
-    'React & Next.js',
-    'API Architecture',
-    'Technical SEO & Speed',
-    'UI/UX Design',
-    'Full-Stack Solutions',
-    'Cloud & Hosting',
-  ];
+  const copy = useSiteSection('MarqueeRibbon');
+  const track1 = copy.listTrack1;
 
-  const track2 = [
-    'Custom Dashboards',
-    'eCommerce Portals',
-    'Headless CMS',
-    'Performance Audits',
-    'SaaS Engineering',
-    'Responsive Design',
-    'Database Optimization',
-    'Modern Web Apps',
-  ];
+  const track2 = copy.listTrack2;
 
   return (
     <section className="slider-logo">
@@ -38,8 +22,8 @@ export default function MarqueeRibbon() {
                 <h3>{item}</h3>
                 <img
                   className="marquue-flower"
-                  src="/assets/images/award/flower.png"
-                  alt="flower"
+                  src={copy.mediaFlower}
+                  alt={copy.textFlower}
                   width="28"
                   height="28"
                   loading="lazy"
@@ -57,8 +41,8 @@ export default function MarqueeRibbon() {
                 <h3 className="image-logos">{item}</h3>
                 <img
                   className="marquue-flower"
-                  src="/assets/images/award/flower.png"
-                  alt="flower"
+                  src={copy.mediaFlower}
+                  alt={copy.textFlower}
                   width="28"
                   height="28"
                   loading="lazy"

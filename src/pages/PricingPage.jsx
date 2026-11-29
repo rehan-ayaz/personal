@@ -15,32 +15,13 @@ import Pricing from '../components/Pricing';
 import MarqueeRibbon from '../components/MarqueeRibbon';
 import TrustStatsSection from '../components/TrustStatsSection';
 import ContactCtaSection from '../components/ContactCtaSection';
+import { useSiteSection } from '../data/SiteContent.jsx';
 
 export default function PricingPage() {
+  const copy = useSiteSection('PricingPage');
   const [activeFaq, setActiveFaq] = useState(0);
 
-  const pricingFaqs = [
-    {
-      q: 'Do you charge on an hourly basis or fixed milestone contracts?',
-      a: 'Both models are available. For well-scoped projects, I offer fixed milestones with clear deliverables. For continuous consultation, support, or ongoing feature iterations, flexible hourly rates apply.',
-    },
-    {
-      q: 'Are there any hidden fees or extra costs for deployment?',
-      a: 'No hidden fees. Every proposal includes a comprehensive scope breakdown covering development, QA, speed audits, security hardening, and production deployment.',
-    },
-    {
-      q: 'Can I upgrade or customize my chosen package?',
-      a: 'Absolutely. Every package can be tailored with specific integrations, dedicated API endpoints, headless architecture, or extended post-launch warranty support.',
-    },
-    {
-      q: 'What payment methods do you accept for international clients?',
-      a: 'I accept wire transfers, Stripe, Payoneer, Wise, and standard international direct deposits with formal invoices and tax-compliant receipts.',
-    },
-    {
-      q: 'What is included in the post-launch support period?',
-      a: 'Included support covers bug fixes, performance monitoring, security patches, minor copy adjustments, and priority technical assistance.',
-    },
-  ];
+  const pricingFaqs = copy.listPricingfaqs;
 
   const pricingSchema = {
     '@context': 'https://schema.org',
@@ -52,10 +33,10 @@ export default function PricingPage() {
 
   return (
     <InnerPageLayout
-      title="Pricing Plan"
-      breadcrumb="Pricing Plan"
-      seoTitle="Pricing Plans & Packages - Web Development & WordPress | Rehan Ayaz"
-      seoDesc="Transparent, value-driven web development pricing packages by Rehan Ayaz. Basic, Standard, and Premium tiers tailored for startups, expanding stores, and enterprise portals."
+      title={copy.textPricingPlan}
+      breadcrumb={copy.textPricingPlan}
+      seoTitle={copy.textPricingPlansPackagesWebDevelopmentWordpress}
+      seoDesc={copy.multilineTransparentValueDrivenWebDevelopmentPricing}
       canonicalPath="/pricing"
       schema={pricingSchema}
     >
@@ -74,14 +55,13 @@ export default function PricingPage() {
           <div className="row top-faq mb-4 align-items-center">
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="heading-data-princing">
-                <h2 className="second-heading fade_down mb-0">Frequently Asked Questions</h2>
-                <img src="/assets/images/about/round-shape.png" alt="round-shape" loading="lazy" />
+                <h2 className="second-heading fade_down mb-0">{copy.textFrequentlyAskedQuestions}</h2>
+                <img src={copy.mediaRoundShape} alt={copy.textRoundShape} loading="lazy" />
               </div>
             </div>
             <div className="col-xl-6 col-lg-6 col-md-12">
               <p className="queality-desc m-0">
-                Clear answers regarding project billing, sprint timelines, contract milestones, and
-                warranty guarantees.
+                {copy.multilineClearAnswersRegardingProjectBillingSprint}
               </p>
             </div>
           </div>

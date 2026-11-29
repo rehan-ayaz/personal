@@ -10,8 +10,8 @@
  * animations, and visual styling.
  */
 
-import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
 // Core Homepage Components (Strictly Unchanged)
 import Preloader from './components/Preloader';
@@ -34,7 +34,6 @@ import ProjectModal from './components/ProjectModal';
 import TermsModal from './components/TermsModal';
 import PrivacyModal from './components/PrivacyModal';
 import Error404 from './components/Error404';
-import Dashboard from './components/Dashboard';
 
 // Inner Page Components (Bran Star Layout-2 Native Design)
 import AboutPage from './pages/AboutPage';
@@ -44,17 +43,79 @@ import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import BlogPage from './pages/BlogPage';
 import BlogDetailPage from './pages/BlogDetailPage';
-import ResumePage from './pages/ResumePage';
 import PricingPage from './pages/PricingPage';
-import TestimonialsPage from './pages/TestimonialsPage';
-import FAQPage from './pages/FAQPage';
 import ContactPage from './pages/ContactPage';
 import './components/stats-layout.css';
+import { useSiteSection } from './data/SiteContent.jsx';
+
+const AdminApp = lazy(() => import('./admin/AdminApp'));
+
+let homeScriptPromise;
+
+function loadHomeScript() {
+  if (window.initHomePage) return Promise.resolve();
+  if (!homeScriptPromise) {
+    homeScriptPromise = new Promise((resolve, reject) => {
+      const load = () => {
+        const script = document.createElement('script');
+        script.src = '/assets/js/script.js';
+        script.async = true;
+        script.dataset.legacyScript = 'true';
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          homeScriptPromise = undefined;
+          reject(new Error('Unable to load Home animations.'));
+        };
+        document.body.appendChild(script);
+      };
+      if (document.readyState === 'complete') load();
+      else window.addEventListener('load', load, { once: true });
+    });
+  }
+  return homeScriptPromise;
+}
 
 /**
  * Exact, 100% Protected Homepage Component
  */
-function HomePage({ isLoaded, isTermsOpen, setIsTermsOpen, isPrivacyOpen, setIsPrivacyOpen }) {
+function HomePage({ isTermsOpen, setIsTermsOpen, isPrivacyOpen, setIsPrivacyOpen }) {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const search = useSiteSection('HomeSearch');
+
+  useEffect(() => {
+    document.title = search.title;
+    const update = (selector, value) => document.querySelector(selector)?.setAttribute('content', value);
+    update('meta[name="description"]', search.description);
+    for (const [name, value] of Object.entries({
+      title: search.title, description: search.description, image: search.socialImage, 'image:alt': search.socialImageAlt,
+    })) {
+      update('meta[property="og:' + name + '"]', value);
+      update('meta[name="twitter:' + name + '"]', value);
+    }
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://rehanayaz.com/');
+  }, [search]);
+
+  useEffect(() => {
+    let active = true;
+    let dispose;
+
+    loadHomeScript().then(() => {
+      if (!active) return;
+      dispose = window.initHomePage();
+      setIsLoaded(true);
+    }).catch((error) => {
+      if (!active) return;
+      console.error(error);
+      setIsLoaded(true);
+    });
+
+    return () => {
+      active = false;
+      dispose?.();
+    };
+  }, []);
+
   return (
     <>
       {/* Preloader */}
@@ -125,11 +186,25 @@ function HomePage({ isLoaded, isTermsOpen, setIsTermsOpen, isPrivacyOpen, setIsP
   );
 }
 
+function InnerLegalDialogs({ isTermsOpen, isPrivacyOpen, onCloseTerms, onClosePrivacy }) {
+  const { pathname } = useLocation();
+  const [hasOpened, setHasOpened] = useState(false);
+  const isInnerPage = /^\/(services|projects|portfolio|blog|pricing|contact)(\/|$)/.test(pathname);
+  useEffect(() => {
+    if (isInnerPage && (isTermsOpen || isPrivacyOpen)) setHasOpened(true);
+  }, [isInnerPage, isTermsOpen, isPrivacyOpen]);
+  if (!isInnerPage || !(hasOpened || isTermsOpen || isPrivacyOpen)) return null;
+
+  return <>
+    <TermsModal isOpen={isTermsOpen} onClose={onCloseTerms} />
+    <PrivacyModal isOpen={isPrivacyOpen} onClose={onClosePrivacy} />
+  </>;
+}
+
 /**
  * Main Application Router Container
  */
 export default function App() {
-  const [isLoaded, setIsLoaded] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
 
@@ -161,46 +236,16 @@ export default function App() {
     };
   }, []);
 
-  // Legacy Script Injection for GSAP ScrollSmoother on the Homepage
-  useEffect(() => {
-    const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
-    if (!isHome) return;
-
-    let script = document.querySelector('script[data-legacy-script="true"]');
-    if (!script) {
-      script = document.createElement('script');
-      script.src = '/assets/js/script.js';
-      script.async = true;
-      script.setAttribute('data-legacy-script', 'true');
-      document.body.appendChild(script);
-    }
-
-    const timer = setTimeout(() => {
-      setIsLoaded(true);
-      if (typeof window !== 'undefined') {
-        if (window.smoother) {
-          window.smoother.refresh();
-        }
-        if (window.ScrollTrigger) {
-          window.ScrollTrigger.refresh();
-        }
-      }
-    }, 200);
-
-    return () => {
-      clearTimeout(timer);
-    };
-  }, []);
-
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/admin/*" element={<Suspense fallback={<div role="status">Loading admin workspace…</div>}><AdminApp /></Suspense>} />
+        <Route path="/dashboard/*" element={<Suspense fallback={<div role="status">Loading admin workspace…</div>}><AdminApp /></Suspense>} />
         {/* Protected Homepage Route */}
         <Route
           path="/"
           element={
             <HomePage
-              isLoaded={isLoaded}
               isTermsOpen={isTermsOpen}
               setIsTermsOpen={setIsTermsOpen}
               isPrivacyOpen={isPrivacyOpen}
@@ -277,37 +322,9 @@ export default function App() {
           }
         />
         <Route
-          path="/resume"
-          element={
-            <ResumePage
-              onOpenTerms={() => setIsTermsOpen(true)}
-              onOpenPrivacy={() => setIsPrivacyOpen(true)}
-            />
-          }
-        />
-        <Route path="/experience" element={<Navigate to="/resume" replace />} />
-        <Route
           path="/pricing"
           element={
             <PricingPage
-              onOpenTerms={() => setIsTermsOpen(true)}
-              onOpenPrivacy={() => setIsPrivacyOpen(true)}
-            />
-          }
-        />
-        <Route
-          path="/testimonials"
-          element={
-            <TestimonialsPage
-              onOpenTerms={() => setIsTermsOpen(true)}
-              onOpenPrivacy={() => setIsPrivacyOpen(true)}
-            />
-          }
-        />
-        <Route
-          path="/faq"
-          element={
-            <FAQPage
               onOpenTerms={() => setIsTermsOpen(true)}
               onOpenPrivacy={() => setIsPrivacyOpen(true)}
             />
@@ -322,12 +339,6 @@ export default function App() {
             />
           }
         />
-
-        {/* Admin CMS Routes */}
-        <Route path="/admin" element={<Dashboard />} />
-        <Route path="/admin/*" element={<Dashboard />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/dashboard/*" element={<Dashboard />} />
 
         {/* Custom 404 Fallback */}
         <Route
@@ -344,6 +355,8 @@ export default function App() {
           }
         />
       </Routes>
+      <InnerLegalDialogs isTermsOpen={isTermsOpen} isPrivacyOpen={isPrivacyOpen}
+        onCloseTerms={() => setIsTermsOpen(false)} onClosePrivacy={() => setIsPrivacyOpen(false)} />
     </BrowserRouter>
   );
 }

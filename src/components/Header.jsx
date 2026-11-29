@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 /**
  * Header component featuring site logo, synchronous theme toggle button,
@@ -7,6 +8,8 @@ import { Link, useLocation } from 'react-router-dom';
  * Fully global and interactive across both Homepage and all inner routes.
  */
 export default function Header() {
+  const copy = useSiteSection('Header');
+  const profile = useSiteContent().personalInfo;
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -118,15 +121,7 @@ export default function Header() {
   };
 
   // 7 Main Pages strictly in the exact order requested
-  const navItems = [
-    { num: '01', title: 'HOME', path: '/' },
-    { num: '02', title: 'ABOUT ME', path: '/about' },
-    { num: '03', title: 'SERVICES', path: '/services' },
-    { num: '04', title: 'PROJECTS', path: '/projects' },
-    { num: '05', title: 'BLOG', path: '/blog' },
-    { num: '06', title: 'PRICING', path: '/pricing' },
-    { num: '07', title: 'CONTACT', path: '/contact' },
-  ];
+  const navItems = copy.listNavitems;
 
   const isItemActive = (path) => {
     if (path === '/') {
@@ -166,13 +161,13 @@ export default function Header() {
         <div className="container">
           <div className="ra-data-spaces data-spaces">
             <Link
-              to="/"
+              to={copy.linkundefined}
               className="ra-logo logo"
-              aria-label="Rehan Ayaz Homepage"
+              aria-label={copy.textRehanAyazHomepage}
               onClick={() => handleNavClick('/')}
             >
-              <span className="ra-logo-black logo-black">Rehan </span>
-              <span className="ra-logo-blue logo-blue">Ayaz</span>
+              <span className="ra-logo-black logo-black">{profile.brandFirstName + ' '}</span>
+              <span className="ra-logo-blue logo-blue">{profile.brandLastName}</span>
             </Link>
             <div className="ra-menu-data menu-data">
               <button
@@ -195,7 +190,7 @@ export default function Header() {
                 type="button"
                 onClick={openMenu}
                 className="ra-menu-bar menu-bar"
-                aria-label="Open menu"
+                aria-label={copy.textOpenMenu}
               >
                 <i className="ri-menu-line" />
               </button>
@@ -209,16 +204,16 @@ export default function Header() {
         <div className="ra-left-data left-data">
           <div className="ra-logo-design logo-design">
             <Link
-              to="/"
+              to={copy.linkundefined}
               className="ra-logo logo"
-              aria-label="Rehan Ayaz Homepage"
+              aria-label={copy.textRehanAyazHomepage}
               onClick={() => handleNavClick('/')}
             >
-              <span className="ra-logo-black logo-black">Rehan </span>
-              <span className="ra-logo-blue logo-blue">Ayaz</span>
+              <span className="ra-logo-black logo-black">{profile.brandFirstName + ' '}</span>
+              <span className="ra-logo-blue logo-blue">{profile.brandLastName}</span>
             </Link>
           </div>
-          <nav className="ra-navbar-data navbar-data" role="navigation" aria-label="Primary navigation">
+          <nav className="ra-navbar-data navbar-data" role="navigation" aria-label={copy.textPrimaryNavigation}>
             <ul>
               {navItems.map((item) => (
                 <li key={item.path}>
@@ -235,13 +230,13 @@ export default function Header() {
             </ul>
           </nav>
           <div className="ra-bottm-data bottm-data">
-            <img src="/assets/images/header/bottom-left.png" alt="" />
+            <img src={copy.mediaBottomLeftPng} alt="" />
           </div>
           <button
             type="button"
             onClick={closeMenu}
             className="ra-close-bar close-bar ra-mistel mistel"
-            aria-label="Close menu"
+            aria-label={copy.textCloseMenu}
           >
             <i className="ri-close-line" />
           </button>
@@ -250,19 +245,19 @@ export default function Header() {
         <div className="ra-center-data center-data">
           <div className="ra-data-contact-soft data-contact-soft">
             <div className="ra-data-vector-top data-vector-top">
-              <img src="/assets/images/header/top-left.png" alt="" />
+              <img src={copy.mediaTopLeftPng} alt="" />
             </div>
             <div className="ra-data-vector-bottom data-vector-bottom">
-              <img src="/assets/images/header/bottom-td.png" alt="" />
+              <img src={copy.mediaBottomTdPng} alt="" />
             </div>
             <div className="ra-mens-data mens-data">
-              <img src="/assets/images/header/mens.png" alt="Rehan Ayaz" />
+              <img src={copy.mediaRehanAyaz} alt={copy.textRehanAyaz} />
             </div>
             <div className="ra-data-vector-right data-vector-right">
-              <img src="/assets/images/header/top-right.png" alt="" />
+              <img src={copy.mediaTopRightPng} alt="" />
             </div>
             <div className="ra-data-vector-right-data data-vector-right-data">
-              <img src="/assets/images/header/bottom-dt.png" alt="" />
+              <img src={copy.mediaBottomDtPng} alt="" />
             </div>
           </div>
         </div>
@@ -272,53 +267,53 @@ export default function Header() {
             type="button"
             onClick={closeMenu}
             className="ra-close-bar close-bar"
-            aria-label="Close menu"
+            aria-label={copy.textCloseMenu}
           >
             <i className="ri-close-line" />
           </button>
           <div className="ra-data-contact data-contact">
-            <p className="ra-project-mind project-mind">If you have any project in mind.</p>
+            <p className="ra-project-mind project-mind">{copy.textIfYouHaveAnyProjectIn}</p>
             <p className="ra-description-data description-data">
-              Have a project in mind? Let's work together to bring your vision to life.
+              {copy.textHaveAProjectInMindLet}
             </p>
-            <a href="mailto:hello@rehanayaz.com" className="ra-link-data link-data">
-              hello@rehanayaz.com
+            <a href={('mailto:' + profile.email)} className="ra-link-data link-data">
+              {(profile.email)}
             </a>
-            <a href="tel:+923260735090" className="ra-link-data link-data mt-3">
-              +92 326 0735090
+            <a href={('tel:' + profile.phone.replace(/[^+\d]/g, ''))} className="ra-link-data link-data mt-3">
+              {(profile.phone)}
             </a>
             <div className="ra-social-data social-data">
-              <p className="ra-data-wich data-wich">Follow Me</p>
+              <p className="ra-data-wich data-wich">{copy.textFollowMe}</p>
               <div className="ra-social-media social-media">
                 <a
-                  href="https://www.facebook.com/rehan.ayaz.399"
+                  href={(profile.social.facebook)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Facebook"
+                  aria-label={copy.textFacebook}
                 >
                   <i className="ri-facebook-fill" />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/rehan-ayaz/"
+                  href={(profile.social.linkedin)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn"
+                  aria-label={copy.textLinkedin}
                 >
                   <i className="ri-linkedin-fill" />
                 </a>
                 <a
-                  href="https://wa.me/923260735090"
+                  href={(profile.whatsappUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp"
+                  aria-label={copy.textWhatsapp}
                 >
                   <i className="ri-whatsapp-line" />
                 </a>
                 <a
-                  href="https://share.google/utjvSBhLUilRx9qRa"
+                  href={(profile.social.google)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Google Business Profile"
+                  aria-label={copy.textGoogleBusinessProfile}
                 >
                   <i className="ri-google-fill" />
                 </a>
@@ -326,7 +321,7 @@ export default function Header() {
             </div>
           </div>
           <div className="ra-dot-right dot-right">
-            <img src="/assets/images/header/bottom-right.png" alt="" />
+            <img src={copy.mediaBottomRightPng} alt="" />
           </div>
         </div>
       </div>

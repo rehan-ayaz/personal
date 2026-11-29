@@ -16,15 +16,18 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
 import MarqueeRibbon from '../components/MarqueeRibbon';
 import ContactCtaSection from '../components/ContactCtaSection';
-import { services, projects, personalInfo } from '../data/portfolioData';
+
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 export default function ServiceDetailPage() {
+  const copy = useSiteSection('ServiceDetailPage');
+  const { services, projects, personalInfo } = useSiteContent();
   const { slug } = useParams();
   const currentService = services.find((s) => s.slug === slug) || services[0];
   const [openFaq, setOpenFaq] = useState(0);
 
   if (!currentService) {
-    return <Navigate to="/services" replace />;
+    return <Navigate to={copy.linkServices} replace />;
   }
 
   const relatedProjectList = projects.filter(
@@ -37,7 +40,7 @@ export default function ServiceDetailPage() {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: currentService.title,
-    description: currentService.fullDesc || currentService.shortDesc,
+    description: currentService.detail.introduction,
     provider: {
       '@type': 'Person',
       name: personalInfo.name,
@@ -47,64 +50,18 @@ export default function ServiceDetailPage() {
     url: `https://rehanayaz.com/services/${currentService.slug}`,
   };
 
-  const defaultProcess = [
-    {
-      title: 'Discovery Research:',
-      desc: 'We start by diving deep into your business, target audience, and goals — architecting a solution that truly reflects your brand.',
-    },
-    {
-      title: 'Custom Architecture:',
-      desc: 'Clean modular code and database schemas engineered for sub-second responses, security, and effortless horizontal scaling.',
-    },
-    {
-      title: 'Figma & UI Prototype:',
-      desc: 'We craft intuitive wireframes and interactive prototypes to bring your vision to life, ensuring a seamless user experience.',
-    },
-    {
-      title: 'SEO & Core Web Vitals:',
-      desc: 'Every page is engineered with semantic metadata, structured schemas, asset compression, and 90+ PageSpeed benchmarks.',
-    },
-    {
-      title: 'Testing & Launch:',
-      desc: 'Meticulous cross-browser and cross-device testing to guarantee zero regressions, SSL security, and flawless performance.',
-    },
-    {
-      title: 'Support & Maintenance:',
-      desc: 'Launch is just the beginning. We provide continuous monitoring, regular updates, and priority technical assistance.',
-    },
-  ];
-
-  const processItems = currentService.process?.length >= 4 ? currentService.process : defaultProcess;
-
-  const faqs = currentService.faqs?.length
-    ? currentService.faqs
-    : [
-        {
-          q: 'Curious what a pro web developer can do for your brand?',
-          a: 'Crafting beautiful, high-performance web experiences — modern React apps, custom WordPress themes, eCommerce platforms, and speed optimization all in one seamless package.',
-        },
-        {
-          q: 'Do you offer custom API and database architecture as well?',
-          a: 'Yes. I design robust RESTful and GraphQL APIs, integrate third-party webhooks, configure PostgreSQL/MySQL databases, and ensure airtight security.',
-        },
-        {
-          q: 'Will my website or application be optimized for Google search?',
-          a: 'Absolutely. Every build follows Google Technical SEO guidelines, includes Schema.org markup, semantic HTML5, XML sitemaps, and optimized Core Web Vitals.',
-        },
-        {
-          q: 'What is your typical project timeline and communication process?',
-          a: 'Most standard projects take between 2 to 4 weeks depending on scope. I provide weekly milestone builds and direct communication via WhatsApp and Slack.',
-        },
-      ];
+  const content = currentService.detail;
+  const processItems = content.process;
+  const faqs = content.faqs;
+  const imagePath = index => content.images[index].image;
 
   return (
     <InnerPageLayout
-      title={currentService.title}
-      breadcrumb={currentService.title}
-      parentLink="/services"
-      parentTitle="Services"
+      title={currentService.shortTitle || currentService.title}
+      parentLink={copy.linkServices}
+      parentTitle={copy.textServices}
       seoTitle={`${currentService.title} - Professional Engineering | Rehan Ayaz`}
-      seoDesc={currentService.shortDesc}
+      seoDesc={content.introduction}
       canonicalPath={`/services/${currentService.slug}`}
       schema={serviceSchema}
     >
@@ -116,39 +73,33 @@ export default function ServiceDetailPage() {
             <div className="col-xl-8 col-lg-8 col-md-12">
               <div className="heading-data-princing">
                 <h2 className="second-heading zoom_in">
-                  Developing high-impact digital solutions and custom architectures that elevate your
-                  brand and captivate your audience.
+                  {content.heading}
                 </h2>
-                <img src="/assets/images/about/round-shape.png" alt="round-shape" loading="lazy" />
+                <img src={copy.mediaRoundShape} alt={copy.textRoundShape} loading="lazy" />
               </div>
 
               <p className="text-services-descr fade_down">
-                {currentService.fullDesc || currentService.shortDesc}
+                {content.introduction}
               </p>
               <p className="text-services-descr fade_down mt-4">
-                In today's competitive landscape, your digital product is often the first and most
-                lasting impression of your business. That's why I focus on crafting custom,
-                accessible, and blazing-fast web platforms that not only look remarkable but drive
-                exceptional conversion rates.
+                {content.approach}
               </p>
 
               {/* Main Service Hero Mockup */}
               <div className="img services-main-detail-img">
                 <div className="img-container">
                   <img
-                    src="/assets/images/services/image-under.png"
-                    alt={currentService.title}
+                    src={imagePath(0)}
+                    alt={content.images[0].alt}
                     className="img-fluid w-100"
                     loading="eager"
                   />
                 </div>
               </div>
 
-              <h2 className="services-sec-heading-sec fade_down">Our Engineering Process:</h2>
+              <h2 className="services-sec-heading-sec fade_down">{content.processHeading}</h2>
               <p className="text-services-descr text-start">
-                We start by understanding your goals through discovery and research, then craft
-                prototypes, build tailored solutions, ensure full responsiveness, optimize for SEO,
-                and deliver seamless testing, launch, and ongoing support.
+                {content.processIntro}
               </p>
 
               {/* 6 Process Cards Grid */}
@@ -167,8 +118,8 @@ export default function ServiceDetailPage() {
                   <div className="detail-image">
                     <div className="img-container">
                       <img
-                        src="/assets/images/services/image-under-1.png"
-                        alt="Process wireframes"
+                        src={imagePath(1)}
+                        alt={content.images[1].alt}
                         className="img-fluid"
                         loading="lazy"
                       />
@@ -179,8 +130,8 @@ export default function ServiceDetailPage() {
                   <div className="detail-image img">
                     <div className="img-container">
                       <img
-                        src="/assets/images/services/image-under-2.png"
-                        alt="Testing and optimization"
+                        src={imagePath(2)}
+                        alt={content.images[2].alt}
                         className="img-fluid"
                         loading="lazy"
                       />
@@ -190,72 +141,64 @@ export default function ServiceDetailPage() {
               </div>
 
               <p className="text-services-descr text-start">
-                Every project is built from scratch with clean, modular architecture — eliminating
-                bloated plugins, guaranteeing smooth interactions, and ensuring your business is
-                equipped with a rock-solid digital foundation that stands the test of time.
+                {content.delivery}
               </p>
 
               {/* Why Choose Us & Checkmarks */}
               <div className="sec-text-desc">
                 <h3 className="services-sec-heading-sec fade_down">
-                  Why Choose Rehan Ayaz for Your Project?
+                  {content.benefitsHeading}
                 </h3>
               </div>
               <p className="text-services-descr text-start">
-                We craft custom, user-focused web products that are fast, mobile-friendly, and
-                SEO-optimized — engineered to deliver an exceptional experience and drive real
-                business results.
+                {content.benefitsIntro}
               </p>
 
               <div className="data-mail-all">
                 <div className="peralax-data-seted fade_down">
                   <div className="image-tick">
-                    <img src="/assets/images/services/arrow-tic.png" alt="check" />
+                    <img src={copy.mediaCheck} alt={copy.textCheck} />
                   </div>
                   <div className="text-tick">
-                    <h2 className="data-font-sky">Tailored Engineering:</h2>
+                    <h2 className="data-font-sky">{content.benefits[0].title}</h2>
                     <span className="data-desc-font">
-                      Each solution is uniquely crafted to reflect your brand identity, business
-                      logic, and specific audience needs.
+                      {content.benefits[0].desc}
                     </span>
                   </div>
                 </div>
 
                 <div className="peralax-data-seted fade_down">
                   <div className="image-tick">
-                    <img src="/assets/images/services/arrow-tic.png" alt="check" />
+                    <img src={copy.mediaCheck} alt={copy.textCheck} />
                   </div>
                   <div className="text-tick">
-                    <h2 className="data-font-sky">Delivering Speed &amp; Security:</h2>
+                    <h2 className="data-font-sky">{content.benefits[1].title}</h2>
                     <span className="data-desc-font">
-                      Sub-second load times, 90+ Core Web Vitals scores, clean semantic HTML, and
-                      strict security hardening.
+                      {content.benefits[1].desc}
                     </span>
                   </div>
                 </div>
 
                 <div className="peralax-data-seted fade_down">
                   <div className="image-tick">
-                    <img src="/assets/images/services/arrow-tic.png" alt="check" />
+                    <img src={copy.mediaCheck} alt={copy.textCheck} />
                   </div>
                   <div className="text-tick">
-                    <h2 className="data-font-sky">Mobile-First Responsiveness:</h2>
+                    <h2 className="data-font-sky">{content.benefits[2].title}</h2>
                     <span className="data-desc-font">
-                      In a mobile-first world, we deliver sleek, responsive designs that look
-                      impeccable and convert on every screen size.
+                      {content.benefits[2].desc}
                     </span>
                   </div>
                 </div>
               </div>
 
               <p className="text-services-descr text-start">
-                Turn your web presence into your hardest-working revenue asset. Whether starting
-                fresh or redesigning an existing portal, I am ready to bring your roadmap to life.
+                {content.closing}
               </p>
 
               {/* Service FAQs Accordion */}
               <div className="faq-servicece-title">
-                <h2 className="services-sec-heading-sec mb-0">Frequently Asked Questions</h2>
+                <h2 className="services-sec-heading-sec mb-0">{copy.textFrequentlyAskedQuestions}</h2>
               </div>
               <div className="faq-data-services">
                 {faqs.map((faq, fIdx) => {
@@ -287,7 +230,7 @@ export default function ServiceDetailPage() {
             {/* Right 4-Column Sticky Sidebar */}
             <div className="col-xl-4 col-lg-4 col-md-7 col-sm-12">
               <div className="right-services-data-tickey">
-                <p className="services-sec-heading-sec">More Services:</p>
+                <p className="services-sec-heading-sec">{copy.textMoreServices}</p>
                 <div className="box-design-faq">
                   {services.map((s, idx) => {
                     const isCurrent = s.slug === currentService.slug;
@@ -307,19 +250,19 @@ export default function ServiceDetailPage() {
                               color: isCurrent ? 'var(--theme-data)' : undefined,
                             }}
                           >
-                            {s.title}
+                            {s.shortTitle || s.title}
                           </h2>
                         </div>
                         <div className="image-faq-data">
                           <img
-                            src="/assets/images/faq/arrow-1.png"
+                            src={copy.mediaArrow1}
                             className="data-arrow"
-                            alt="arrow-1"
+                            alt={copy.textArrow1}
                           />
                           <img
-                            src="/assets/images/faq/arrow-hover.png"
+                            src={copy.mediaArrowHover}
                             className="data-hider"
-                            alt="arrow-hover"
+                            alt={copy.textArrowHover}
                           />
                         </div>
                       </Link>
@@ -329,18 +272,18 @@ export default function ServiceDetailPage() {
 
                 {/* Direct Consultation Box matching Layout-2 */}
                 <div className="get-touch-design-box">
-                  <Link to="/" className="logo-service text-decoration-none">
-                    <p>Rehan</p> Ayaz
+                  <Link to={copy.linkundefined} className="logo-service text-decoration-none">
+                    <p>{copy.textRehan}</p>{copy.textAyaz}
                   </Link>
                   <p className="services-sec-heading-sec mb-4">
-                    Reach out to get started about your design and development needs?
+                    {content.inquiry}
                   </p>
-                  <Link to="/contact" className="get-touch-btn text-decoration-none text-center" data-button-motion>
-                    <ButtonLabel>Get In Touch</ButtonLabel>
+                  <Link to={copy.linkContact} className="get-touch-btn text-decoration-none text-center" data-button-motion>
+                    <ButtonLabel>{copy.textGetInTouch}</ButtonLabel>
                   </Link>
                   <img
-                    src="/assets/images/services/bottom-left.png"
-                    alt="bottom-left"
+                    src={copy.mediaBottomLeft}
+                    alt={copy.textBottomLeft}
                     loading="lazy"
                   />
                 </div>
@@ -359,14 +302,14 @@ export default function ServiceDetailPage() {
           <div className="row project-top align-items-center mb-5">
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="title-design">
-                <h2 className="second-heading mb-0 fade_down">Selected Case Studies.</h2>
-                <img src="/assets/images/about/round-shape.png" alt="round-shape" loading="lazy" />
+                <h2 className="second-heading mb-0 fade_down">{copy.textSelectedCaseStudies}</h2>
+                <img src={copy.mediaRoundShape} alt={copy.textRoundShape} loading="lazy" />
               </div>
             </div>
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="data-left">
                 <span className="heading fade_down">
-                  Explore selected websites and online stores I’ve built for clients.
+                  {content.related}
                 </span>
               </div>
             </div>
@@ -397,7 +340,7 @@ export default function ServiceDetailPage() {
                     <div className="project-data-cond">
                       <div className="num-project-slider">
                         <h3>{String(pIdx + 1).padStart(2, '0')}</h3>
-                        <img src="/assets/images/project/Arrow.png" alt="Arrow" />
+                        <img src={copy.mediaArrow} alt={copy.textArrow} />
                       </div>
                       <div className="name-slider-project">
                         <h3>{prj.title}</h3>

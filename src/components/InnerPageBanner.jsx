@@ -7,6 +7,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useSiteSection } from '../data/SiteContent.jsx';
 
 export default function InnerPageBanner({
   title,
@@ -14,6 +15,7 @@ export default function InnerPageBanner({
   parentLink = null,
   parentTitle = null,
 }) {
+  const copy = useSiteSection('InnerPageBanner');
   const currentBreadcrumb = breadcrumb || title;
 
   return (
@@ -24,17 +26,17 @@ export default function InnerPageBanner({
           <div className="col-xl-6 col-lg-6 col-md-6 col-12">
             <div className="data-over-top">
               <h1 className="header-top-aplication">{title}</h1>
-              <nav className="index-header" aria-label="Breadcrumb">
+              <nav className="index-header" aria-label={copy.textBreadcrumb}>
                 <Link
-                  to="/"
+                  to={copy.linkundefined}
                   className="ra-breadcrumb-link"
                   style={{ whiteSpace: 'nowrap', margin: 0, textDecoration: 'none' }}
                 >
-                  Home
+                  {copy.textHome}
                 </Link>
                 <img
-                  src="/assets/images/hero/right.svg"
-                  alt="separator"
+                  src={copy.mediaSeparator}
+                  alt={copy.textSeparator}
                   width="16"
                   height="16"
                   style={{
@@ -56,8 +58,8 @@ export default function InnerPageBanner({
                       {parentTitle}
                     </Link>
                     <img
-                      src="/assets/images/hero/right.svg"
-                      alt="separator"
+                      src={copy.mediaSeparator}
+                      alt={copy.textSeparator}
                       width="16"
                       height="16"
                       style={{
@@ -92,19 +94,19 @@ export default function InnerPageBanner({
           <div className="col-xl-6 col-lg-6 col-md-6 col-12">
             <div className="dispaly-data-apllication position-relative">
               <div className="top-left-apllicant">
-                <img src="/assets/images/hero/left-minc-top.png" alt="" loading="lazy" />
+                <img src={copy.mediaLeftMincTopPng} alt="" loading="lazy" />
               </div>
               <div className="top-left-bottom-apllicant">
-                <img src="/assets/images/hero/top-left-app.png" alt="" loading="lazy" />
+                <img src={copy.mediaTopLeftAppPng} alt="" loading="lazy" />
               </div>
 
               {/* Central Cutout Pill with 351x540 Rehan Ayaz Portrait */}
               <div className="deta-men-applicant text-center">
                 <picture>
-                  <source srcSet="/assets/images/hero/expert-351x540.webp" type="image/webp" />
+                  <source srcSet={copy.portraitImage} type="image/webp" />
                   <img
-                    src="/assets/images/hero/expert-351x540.png"
-                    alt="Rehan Ayaz - Professional Web Developer & WordPress Specialist"
+                    src={copy.mediaRehanAyazProfessionalWebDeveloperWordpress}
+                    alt={copy.textRehanAyazProfessionalWebDeveloperWordpress}
                     className="data-conter expert img-fluid"
                     width="351"
                     height="540"
@@ -115,10 +117,10 @@ export default function InnerPageBanner({
               </div>
 
               <div className="top-right-apllicant">
-                <img src="/assets/images/hero/top-right-app.png" alt="" loading="lazy" />
+                <img src={copy.mediaTopRightAppPng} alt="" loading="lazy" />
               </div>
               <div className="top-right-bottom-apllicant">
-                <img src="/assets/images/hero/right-minc-top.png" alt="" loading="lazy" />
+                <img src={copy.mediaRightMincTopPng} alt="" loading="lazy" />
               </div>
             </div>
           </div>

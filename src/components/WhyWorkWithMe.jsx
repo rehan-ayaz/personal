@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
+import { useSiteContent, useSiteSection } from '../data/SiteContent.jsx';
 
 /**
  * @file WhyWorkWithMe.jsx
@@ -7,6 +8,7 @@ import React, { useLayoutEffect, useRef } from 'react';
  * Corresponds to Section 7 in Google's recommended architecture.
  */
 export default function WhyWorkWithMe() {
+  const copy = useSiteSection('WhyWorkWithMe');
   const headingRef = useRef(null);
   const imageRef = useRef(null);
 
@@ -43,32 +45,8 @@ export default function WhyWorkWithMe() {
     };
   }, []);
 
-  const stats = [
-    {
-      count: '140',
-      suffix: '+',
-      title: 'Projects Completed',
-      badge: '[ Delivered ]',
-    },
-    {
-      count: '2',
-      suffix: '+',
-      title: 'Years of Experience',
-      badge: '[ Specialized ]',
-    },
-    {
-      count: '98',
-      suffix: '%',
-      title: 'Client Satisfaction',
-      badge: '[ Verified ]',
-    },
-    {
-      count: '95',
-      suffix: '+',
-      title: 'Happy Clients',
-      badge: '[ Worldwide ]',
-    },
-  ];
+  const { personalInfo } = useSiteContent();
+  const stats = copy.listStats;
 
   return (
     <section className="ra-why-work-with-me why-work-with-me ra-data-counder data-counder ra-data-padding data-padding" id="why-me">
@@ -76,11 +54,11 @@ export default function WhyWorkWithMe() {
         <div className="ra-stats-layout">
           <div className="ra-main-second-heading-data main-second-heading-data">
             <h2 className="ra-second-heading second-heading mb-0" ref={headingRef}>
-              Why Work With Me? Proven Results &amp; Dedication.
+              {copy.textWhyWorkWithMeProvenResults}
             </h2>
             <img
-              src="assets/images/about/round-shape.png"
-              alt="Decorative accent"
+              src={copy.mediaDecorativeAccent}
+              alt={copy.textDecorativeAccent}
               loading="lazy"
               decoding="async"
             />
@@ -88,7 +66,7 @@ export default function WhyWorkWithMe() {
 
           <div className="ra-stats-content">
             <p className="ra-heading-text-desc heading-text-desc">
-              We craft custom, high-converting digital solutions engineered for speed, clean semantic code, and tangible business growth. From bespoke WordPress platforms to robust modern web apps, every build is delivered with transparent communication and guaranteed satisfaction.
+              {copy.multilineWeCraftCustomHighConvertingDigital}
             </p>
 
             <div className="ra-design-exper-sciot design-exper-sciot">
@@ -97,8 +75,8 @@ export default function WhyWorkWithMe() {
                   <div className="ra-number-ex number-ex">
                     <div className="ra-dot dot" />
                     <h3 className="ra-expre-number-pot expre-number-pot counter">
-                      <span className="min-js count">{stat.count}</span>
-                      {stat.suffix}
+                      <span className="min-js count">{personalInfo[stat.metric].match(/^\d+/)[0]}</span>
+                      {personalInfo[stat.metric].replace(/^\d+/, '')}
                     </h3>
                   </div>
                   <div className="ra-name-of-exper name-of-exper">
@@ -114,8 +92,8 @@ export default function WhyWorkWithMe() {
             <div className="ra-expe-skill-data-mock expe-skill-data-mock">
               <div className="ra-img-container img-container">
                 <img
-                  src="/assets/images/skill/why-work-with-me.webp"
-                  alt="Modern web development and engineering workstation"
+                  src={copy.mediaModernWebDevelopmentAndEngineeringWorkstation}
+                  alt={copy.textModernWebDevelopmentAndEngineeringWorkstation}
                   loading="lazy"
                   decoding="async"
                 />

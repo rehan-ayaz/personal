@@ -17,16 +17,13 @@ import InnerPageLayout from '../components/InnerPageLayout';
 import MarqueeRibbon from '../components/MarqueeRibbon';
 import Pricing from '../components/Pricing';
 import ContactCtaSection from '../components/ContactCtaSection';
-import { services, projects, personalInfo } from '../data/portfolioData';
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
-const serviceImages = {
-  'web-development': 'responsive-website.webp',
-  'ai-automation': 'ai-workflow.webp',
-  'saas-development': 'saas-dashboard.webp',
-  'mobile-apps': 'mobile-delivery-app.webp',
-};
 
 export default function ServicesPage() {
+  const copy = useSiteSection('ServicesPage');
+  const { services, projects, personalInfo } = useSiteContent();
+  const serviceImages = copy.objectServiceimages;
   const serviceListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -42,10 +39,10 @@ export default function ServicesPage() {
 
   return (
     <InnerPageLayout
-      title="Services"
-      breadcrumb="Services"
-      seoTitle="Services - Web Development, WordPress, SaaS & AI Solutions | Rehan Ayaz"
-      seoDesc="Explore professional digital engineering services by Rehan Ayaz: custom WordPress development, high-performance React web apps, SaaS platforms, and speed optimization."
+      title={copy.textServices}
+      breadcrumb={copy.textServices}
+      seoTitle={copy.textServicesWebDevelopmentWordpressSaasAi}
+      seoDesc={copy.multilineExploreProfessionalDigitalEngineeringServicesBy}
       canonicalPath="/services"
       schema={serviceListSchema}
     >
@@ -56,11 +53,9 @@ export default function ServicesPage() {
             <div className="col-12">
               <div className="heading-data-princing">
                 <h2 className="second-heading zoom_in">
-                  A high-performing full-stack web developer &amp; WordPress engineer — delivering
-                  bespoke, resilient digital products with clean architecture and lasting client
-                  partnerships.
+                  {copy.multilineAHighPerformingFullStackWeb}
                 </h2>
-                <img src="/assets/images/about/round-shape.png" alt="round-shape" loading="lazy" />
+                <img src={copy.mediaRoundShape} alt={copy.textRoundShape} loading="lazy" />
               </div>
             </div>
           </div>
@@ -68,8 +63,7 @@ export default function ServicesPage() {
           <div className="ra-stats-layout">
             <div className="main-second-heading-data">
               <p className="left-dertive">
-                We turn ambitious technical roadmaps into high-converting digital products —
-                engineered for speed, reliability, and measurable business growth.
+                {copy.multilineWeTurnAmbitiousTechnicalRoadmapsInto}
               </p>
             </div>
 
@@ -78,12 +72,12 @@ export default function ServicesPage() {
                 <div className="number-ex">
                   <div className="dot"></div>
                   <p className="expre-number-pot counter">
-                    <span className="expre-number-pot min-js count">140</span>+
+                    <span className="expre-number-pot min-js count">{copy.text140}</span>{copy.textundefined}
                   </p>
                 </div>
                 <div className="name-of-exper">
-                  <p>Projects Completed</p>
-                  <span>[ Good! ]</span>
+                  <p>{copy.textProjectsCompleted}</p>
+                  <span>{copy.textGood}</span>
                 </div>
               </div>
 
@@ -91,12 +85,12 @@ export default function ServicesPage() {
                 <div className="number-ex">
                   <div className="dot"></div>
                   <p className="expre-number-pot counter">
-                    <span className="expre-number-pot min-js count">6</span>+
+                    <span className="expre-number-pot min-js count">{copy.text6}</span>{copy.textundefined}
                   </p>
                 </div>
                 <div className="name-of-exper">
-                  <p>Years of Experience</p>
-                  <span>[ Awesome! ]</span>
+                  <p>{copy.textYearsOfExperience}</p>
+                  <span>{copy.textAwesome}</span>
                 </div>
               </div>
 
@@ -104,12 +98,12 @@ export default function ServicesPage() {
                 <div className="number-ex">
                   <div className="dot"></div>
                   <p className="expre-number-pot counter">
-                    <span className="expre-number-pot min-js count">99</span>%
+                    <span className="expre-number-pot min-js count">{copy.text99}</span>{copy.textundefined2}
                   </p>
                 </div>
                 <div className="name-of-exper">
-                  <p>Client Satisfaction</p>
-                  <span>[ Amazing! ]</span>
+                  <p>{copy.textClientSatisfaction}</p>
+                  <span>{copy.textAmazing}</span>
                 </div>
               </div>
 
@@ -117,12 +111,12 @@ export default function ServicesPage() {
                 <div className="number-ex">
                   <div className="dot"></div>
                   <p className="expre-number-pot counter">
-                    <span className="expre-number-pot min-js count">90</span>+
+                    <span className="expre-number-pot min-js count">{copy.text90}</span>{copy.textundefined}
                   </p>
                 </div>
                 <div className="name-of-exper">
-                  <p>5-Star Reviews</p>
-                  <span>[ Nice! ]</span>
+                  <p>{copy.text5StarReviews}</p>
+                  <span>{copy.textNice}</span>
                 </div>
               </div>
             </div>
@@ -131,8 +125,8 @@ export default function ServicesPage() {
               <div className="img expe-skill-data-mock">
                 <div className="img-container">
                   <img
-                    src="/assets/images/services/development-capabilities.webp"
-                    alt="Development capabilities"
+                    src={copy.mediaDevelopmentCapabilities}
+                    alt={copy.textDevelopmentCapabilities}
                     className="img-fluid"
                     loading="lazy"
                   />
@@ -163,7 +157,7 @@ export default function ServicesPage() {
                         <h2 className="title-services-misted">{srv.title.toUpperCase()}</h2>
                         <p className="title-services-desc">{srv.fullDesc || srv.shortDesc}</p>
                         <Link to={`/services/${srv.slug}`} className="btn-learn text-decoration-none" data-button-motion>
-                          <ButtonLabel>Learn More</ButtonLabel>
+                          <ButtonLabel>{copy.textLearnMore}</ButtonLabel>
                         </Link>
                         <div className="box-learn-data mt-4">
                           {(srv.techStack || []).slice(0, 5).map((tech, tIdx) => (
@@ -181,7 +175,7 @@ export default function ServicesPage() {
                       <div className="img services-scotted-detail-image">
                         <div className="img-container">
                           <img
-                            src={`/assets/images/services/${serviceImages[srv.slug]}`}
+                            src={srv.cardImage || `/assets/images/services/${serviceImages[srv.slug]}`}
                             alt={`${srv.title} service visual`}
                             className="img-fluid"
                             loading="lazy"
@@ -209,15 +203,14 @@ export default function ServicesPage() {
           <div className="row project-top align-items-center mb-5">
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="title-design">
-                <h2 className="second-heading mb-0 fade_down">Our Recent Projects.</h2>
-                <img src="/assets/images/about/round-shape.png" alt="round-shape" loading="lazy" />
+                <h2 className="second-heading mb-0 fade_down">{copy.textOurRecentProjects}</h2>
+                <img src={copy.mediaRoundShape} alt={copy.textRoundShape} loading="lazy" />
               </div>
             </div>
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="data-left">
                 <span className="heading fade_down">
-                  See examples of custom WordPress builds and a WooCommerce store with secure
-                  checkout and customer accounts.
+                  {copy.multilineSeeExamplesOfCustomWordpressBuilds}
                 </span>
               </div>
             </div>
@@ -246,7 +239,7 @@ export default function ServicesPage() {
                   <div className="project-data-cond">
                     <div className="num-project-slider">
                       <h3>{String(pIdx + 1).padStart(2, '0')}</h3>
-                      <img src="/assets/images/project/Arrow.png" alt="Arrow" />
+                      <img src={copy.mediaArrow} alt={copy.textArrow} />
                     </div>
                     <div className="name-slider-project">
                       <h3>{prj.title}</h3>

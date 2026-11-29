@@ -1,0 +1,420 @@
+/* Rehan Ayaz Admin - Posts & Content Management Design System */
+/* Minimal Borders, Zero Shadow, Harmonious Equal Spacing */
+
+.admin-posts-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--admin-space-md);
+  margin-bottom: var(--admin-space-xl);
+}
+.admin-root .admin-posts-heading p {
+  color: var(--admin-muted);
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.admin-root .admin-posts-heading .admin-action-link {
+  min-height: 40px;
+  padding: 8px 16px;
+}
+.admin-posts-heading .admin-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Status Tabs - Clean, Flat, Minimal Border */
+.admin-posts-statuses {
+  display: flex;
+  gap: var(--admin-space-xs) var(--admin-space-sm);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--admin-border);
+  margin-bottom: var(--admin-space-xl);
+  padding-bottom: 0;
+}
+.admin-root .admin-posts-statuses button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--admin-radius-sm) var(--admin-radius-sm) 0 0;
+  background: transparent;
+  color: var(--admin-muted);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-space-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.admin-root .admin-posts-statuses button:hover {
+  background: var(--admin-raised);
+  color: var(--admin-text);
+}
+.admin-root .admin-posts-statuses button[aria-pressed="true"] {
+  color: var(--admin-accent);
+  border-bottom-color: var(--admin-accent);
+  font-weight: 600;
+  background: transparent;
+}
+.admin-posts-statuses button span {
+  display: inline-grid;
+  place-items: center;
+  padding: 0 6px;
+  min-width: 20px;
+  min-height: 18px;
+  border-radius: 10px;
+  background: var(--admin-raised);
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--admin-border-subtle);
+}
+.admin-posts-statuses button[aria-pressed="true"] span {
+  background: var(--admin-accent-subtle);
+  color: var(--admin-accent);
+  border-color: color-mix(in srgb, var(--admin-accent) 20%, transparent);
+}
+
+/* Search, Filter & Bulk Toolbar */
+.admin-posts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--admin-space-md);
+  margin-bottom: var(--admin-space-xl);
+}
+.admin-posts-toolbar form {
+  display: flex;
+  gap: var(--admin-space-sm);
+  min-width: 0;
+}
+.admin-posts-toolbar .admin-posts-search {
+  flex: 1 1 240px;
+}
+.admin-posts-toolbar .admin-posts-filters {
+  flex: 1 1 320px;
+}
+.admin-root .admin-posts-toolbar :is(input, select, button) {
+  min-height: 40px;
+  font-size: 13px;
+}
+.admin-posts-toolbar .admin-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Table Card Layout */
+.admin-root .admin-posts-card {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  background: var(--admin-panel);
+}
+.admin-posts-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--admin-space-md);
+  padding: var(--admin-space-lg) var(--admin-space-2xl);
+  border-bottom: 1px solid var(--admin-border-subtle);
+}
+.admin-root .admin-posts-list-heading h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.admin-root .admin-posts-list-heading p,
+.admin-posts-list-heading > span {
+  color: var(--admin-muted);
+  margin: 0;
+  font-size: 12px;
+}
+.admin-posts-table-wrap {
+  border-top: 0;
+  overflow-x: auto;
+}
+.admin-posts-table {
+  min-width: 760px;
+  width: 100%;
+  border-collapse: collapse;
+}
+.admin-posts-table thead {
+  background: var(--admin-raised);
+}
+.admin-root .admin-posts-table :is(th, td) {
+  min-width: 0;
+  padding: 13px var(--admin-space-lg);
+  border-bottom: 1px solid var(--admin-border);
+  vertical-align: middle;
+}
+.admin-root .admin-posts-table th {
+  color: var(--admin-muted);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.admin-root .admin-posts-table .admin-posts-select {
+  width: 44px;
+  text-align: center;
+  padding-inline: 8px;
+}
+.admin-posts-select input {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0;
+}
+.admin-posts-title-cell {
+  width: 32%;
+}
+.admin-posts-title {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--admin-text);
+  margin-bottom: 3px;
+}
+.admin-posts-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  margin-top: 4px;
+}
+.admin-root .admin-posts-row-actions :is(button, a) {
+  padding: 2px 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 2px;
+  color: var(--admin-accent);
+  background: transparent;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+}
+.admin-root .admin-posts-row-actions :is(button, a):hover {
+  text-decoration: underline;
+  background: transparent;
+}
+.admin-root .admin-posts-row-actions .admin-text-danger {
+  color: #ff8b94;
+}
+.admin-root[data-admin-theme="light"] .admin-posts-row-actions .admin-text-danger {
+  color: #c92a3a;
+}
+.admin-posts-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.admin-posts-tags span {
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--admin-muted);
+  background: var(--admin-raised);
+  border: 1px solid var(--admin-border-subtle);
+  font-size: 11px;
+}
+.admin-posts-comments {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.admin-posts-comments .admin-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--admin-muted);
+}
+
+/* Status Badges - Pill, Flat, Zero Shadow, Subtle Tint */
+.admin-posts-badge {
+  display: inline-block;
+  border: 1px solid var(--admin-border);
+  padding: 2px 9px;
+  border-radius: 12px;
+  line-height: 1.4;
+  background: var(--admin-raised);
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.admin-posts-badge[data-status="Published"] {
+  color: var(--admin-accent);
+  background: var(--admin-accent-subtle);
+  border-color: color-mix(in srgb, var(--admin-accent) 25%, transparent);
+}
+.admin-posts-badge[data-status="Pending"] {
+  color: #f1b963;
+  background: rgba(241, 185, 99, 0.12);
+  border-color: rgba(241, 185, 99, 0.25);
+}
+.admin-root[data-admin-theme="light"] .admin-posts-badge[data-status="Pending"] {
+  color: #9c6204;
+  background: rgba(156, 98, 4, 0.1);
+  border-color: rgba(156, 98, 4, 0.2);
+}
+.admin-posts-badge[data-status="Draft"] {
+  color: var(--admin-muted);
+  background: var(--admin-raised);
+}
+.admin-posts-date {
+  margin-top: 4px;
+  white-space: nowrap;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+.admin-posts-table tr[data-selected="true"] {
+  background: var(--admin-accent-subtle);
+}
+.admin-posts-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--admin-space-sm);
+  padding: 48px var(--admin-space-xl);
+  text-align: center;
+  color: var(--admin-muted);
+}
+.admin-posts-empty strong {
+  color: var(--admin-text);
+  font-size: 15px;
+}
+.admin-posts-empty .admin-icon {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+}
+.admin-posts-mobile-label {
+  display: none;
+}
+
+/* Pagination Bar */
+.admin-posts-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--admin-space-md);
+  padding: var(--admin-space-lg) var(--admin-space-2xl);
+  background: var(--admin-panel);
+}
+.admin-root .admin-posts-pagination label {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--admin-space-sm);
+  color: var(--admin-muted);
+  margin: 0;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.admin-root .admin-posts-pagination select {
+  width: auto;
+  min-height: 34px;
+  padding: 4px 8px;
+}
+.admin-posts-pagination nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.admin-root .admin-posts-pagination button {
+  min-height: 34px;
+  min-width: 34px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: var(--admin-radius-sm);
+}
+.admin-root .admin-posts-pagination button[aria-current="page"] {
+  color: var(--admin-accent);
+  background: var(--admin-accent-subtle);
+  border-color: color-mix(in srgb, var(--admin-accent) 30%, transparent);
+  font-weight: 600;
+}
+.admin-posts-preview {
+  margin-top: var(--admin-space-md);
+}
+
+@media (max-width: 700px) {
+  .admin-posts-list-heading,
+  .admin-posts-pagination {
+    padding-inline: var(--admin-space-lg);
+  }
+  .admin-posts-table {
+    min-width: 0;
+  }
+  .admin-posts-table :is(thead, tbody) {
+    display: block;
+  }
+  .admin-posts-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: var(--admin-space-md);
+    border-bottom: 1px solid var(--admin-border);
+  }
+  .admin-root .admin-posts-table td {
+    max-width: unset;
+    padding: 6px 0;
+    border: 0;
+  }
+  .admin-root .admin-posts-table thead .admin-posts-select {
+    display: flex;
+    width: auto;
+    gap: 6px;
+    align-items: center;
+    text-align: left;
+  }
+  .admin-root .admin-posts-table tbody .admin-posts-select {
+    z-index: 1;
+    width: 28px;
+    text-align: left;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+  .admin-root .admin-posts-table thead th:not(.admin-posts-select) {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    white-space: nowrap;
+  }
+  .admin-root .admin-posts-table .admin-posts-title-cell {
+    grid-column: 1 / -1;
+    width: auto;
+    padding-left: 32px;
+    grid-row: 1;
+  }
+  .admin-posts-mobile-label {
+    display: block;
+    color: var(--admin-muted);
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .admin-posts-select .admin-posts-mobile-label {
+    margin-bottom: 0;
+  }
+  .admin-root .admin-posts-row-actions :is(button, a) {
+    padding-block: 4px;
+  }
+}
+
+@media (max-width: 440px) {
+  .admin-posts-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: var(--admin-space-md);
+  }
+  .admin-posts-statuses {
+    column-gap: 4px;
+  }
+  .admin-root .admin-posts-statuses button {
+    padding-inline: 8px;
+  }
+  .admin-posts-toolbar .admin-posts-bulk {
+    flex: 1 1 100%;
+  }
+}

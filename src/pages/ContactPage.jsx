@@ -10,9 +10,11 @@
 import React from 'react';
 import InnerPageLayout from '../components/InnerPageLayout';
 import ContactCtaSection from '../components/ContactCtaSection';
-import { personalInfo } from '../data/portfolioData';
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 export default function ContactPage() {
+  const copy = useSiteSection('ContactPage');
+  const { personalInfo } = useSiteContent();
   const contactSchema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
@@ -35,10 +37,10 @@ export default function ContactPage() {
 
   return (
     <InnerPageLayout
-      title="Contact"
-      breadcrumb="Contact"
-      seoTitle="Contact Rehan Ayaz - Start a Project or Consultation"
-      seoDesc="Get in touch with Rehan Ayaz for bespoke web development, custom WordPress themes, SaaS portals, or technical speed audits. Rapid 24-hour response."
+      title={copy.textContact}
+      breadcrumb={copy.textContact}
+      seoTitle={copy.textContactRehanAyazStartAProject}
+      seoDesc={copy.multilineGetInTouchWithRehanAyaz}
       canonicalPath="/contact"
       schema={contactSchema}
     >
@@ -47,23 +49,23 @@ export default function ContactPage() {
 
       {/* ==================== [ Section 2: Authentic Layout-2 Map & Visual Section ] ==================== */}
       <section className="map-deta data-padding pt-0">
-        <h2 className="d-none">Location &amp; Office Availability</h2>
+        <h2 className="d-none">{copy.textLocationOfficeAvailability}</h2>
         <div className="container">
           <div className="row data-map-row align-items-center">
             {/* Left 6-Column: Portrait & Geometric Frames */}
             <div className="col-xl-6 col-lg-6 col-md-6 col-12">
               <div className="data-contact-image">
                 <div className="image-contact-top">
-                  <img src="/assets/images/contact/top-right.png" alt="top-right" loading="lazy" />
+                  <img src={copy.mediaTopRight} alt={copy.textTopRight} loading="lazy" />
                 </div>
                 <div className="image-contact-bottom">
-                  <img src="/assets/images/contact/top-left.png" alt="top-left" loading="lazy" />
+                  <img src={copy.mediaTopLeft} alt={copy.textTopLeft} loading="lazy" />
                 </div>
                 <div className="img contact-last-image">
                   <div className="img-container">
                     <img
-                      src="/assets/images/contact/man.png"
-                      alt="Rehan Ayaz availability"
+                      src={copy.mediaRehanAyazAvailability}
+                      alt={copy.textRehanAyazAvailability}
                       className="img-fluid"
                       loading="lazy"
                     />
@@ -77,8 +79,8 @@ export default function ContactPage() {
               <div className="map-sec">
                 <div className="map-img border" style={{ minHeight: '380px', overflow: 'hidden' }}>
                   <iframe
-                    title="Rehan Ayaz Location Map"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d212270.74113215707!2d72.85501867946976!3d33.68442019999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6059515c3bdb02b6!2sIslamabad%2C%20Islamabad%20Capital%20Territory%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+                    title={copy.textRehanAyazLocationMap}
+                    src={copy.mediaEmbedPb1m181m121m31d212270}
                     width="100%"
                     height="380"
                     style={{ border: 0, display: 'block' }}

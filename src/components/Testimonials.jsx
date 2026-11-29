@@ -5,58 +5,20 @@
  * featuring seamless dual-track infinite looping and dual-class naming convention (ra-*).
  */
 import React from 'react';
+import { useSiteSection } from '../data/SiteContent.jsx';
 
-const primaryServices = [
-  "WordPress Specialist",
-  "Shopify Store Design",
-  "Website Design & Development",
-  "Custom WooCommerce Stores",
-  "Pixel-Perfect UI/UX",
-  "WordPress Speed Optimization",
-  "Shopify Theme Development",
-  "AI & Intelligent Automation",
-  "Elementor Pro Expert",
-  "Conversion-Driven E-Commerce",
-  "Full-Stack Web Solutions",
-  "Liquid Code Customization",
-  "Headless WordPress & Web",
-  "Modern Landing Pages",
-  "Mobile-First Web Development",
-  "Custom Plugin Integration",
-  "Shopify Store Migration",
-  "SEO & Core Web Vitals",
-  "SaaS Application Development",
-  "High-Converting Shopify Stores"
-];
 
-const secondaryServices = [
-  "Bespoke Website Development",
-  "WordPress Theme Customization",
-  "Shopify App Integration",
-  "Responsive Web Design",
-  "WooCommerce Payment Gateways",
-  "Advanced Gutenberg & ACF",
-  "E-Commerce Optimization",
-  "Custom Web Applications",
-  "Shopify Dropshipping Stores",
-  "Interactive 3D Web Experiences",
-  "WordPress Security & Backup",
-  "Scalable Web Architecture",
-  "Shopify UI/UX Design",
-  "Cross-Browser Compatibility",
-  "Clean Maintainable Code",
-  "Custom Web Portals",
-  "Performance & Speed Tuning",
-  "Enterprise WordPress Solutions",
-  "Shopify Product Landing Pages",
-  "Digital Product Engineering"
-];
+
+
 
 export default function Testimonials(props) {
+  const copy = useSiteSection('Testimonials');
+  const primaryServices = copy.listPrimaryservices;
+  const secondaryServices = copy.listSecondaryservices;
   return (
     <>
       {/* ==================== [ Logo Scroll Slider Section Start ] ==================== */}
-      <section className="ra-slider-logo slider-logo" aria-label="Services and Capabilities Marquee">
+      <section id="testimonials" className="ra-slider-logo slider-logo" aria-label={copy.textServicesAndCapabilitiesMarquee}>
         {/* Ribbon 1: Top / Dark Ribbon (Left Scroll) */}
         <div className="ra-logos-data logos-data ra-logos1 logos1">
           <div className="ra-logos-slide logos-slide">
@@ -67,7 +29,7 @@ export default function Testimonials(props) {
                   <span className="ra-marquee-separator marquee-separator">
                     <img
                       className="ra-marquue-flower marquue-flower"
-                      src="assets/images/award/flower.png"
+                      src={copy.mediaFlowerPng}
                       alt=""
                       aria-hidden="true"
                       loading="lazy"
@@ -84,7 +46,7 @@ export default function Testimonials(props) {
                   <span className="ra-marquee-separator marquee-separator">
                     <img
                       className="ra-marquue-flower marquue-flower"
-                      src="assets/images/award/flower.png"
+                      src={copy.mediaFlowerPng}
                       alt=""
                       aria-hidden="true"
                       loading="lazy"
@@ -107,7 +69,7 @@ export default function Testimonials(props) {
                   <span className="ra-marquee-separator marquee-separator">
                     <img
                       className="ra-marquue-flower marquue-flower"
-                      src="assets/images/award/flower.png"
+                      src={copy.mediaFlowerPng}
                       alt=""
                       aria-hidden="true"
                       loading="lazy"
@@ -124,7 +86,7 @@ export default function Testimonials(props) {
                   <span className="ra-marquee-separator marquee-separator">
                     <img
                       className="ra-marquue-flower marquue-flower"
-                      src="assets/images/award/flower.png"
+                      src={copy.mediaFlowerPng}
                       alt=""
                       aria-hidden="true"
                       loading="lazy"

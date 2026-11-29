@@ -18,11 +18,13 @@ import InnerPageLayout from '../components/InnerPageLayout';
 import MarqueeRibbon from '../components/MarqueeRibbon';
 import ContactCtaSection from '../components/ContactCtaSection';
 import ProjectHighlights from '../components/ProjectHighlights';
-import { projects, personalInfo } from '../data/portfolioData';
-import { projectDetailMedia } from './project-detail-media';
+
 import './project-detail-images.css';
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 export default function ProjectDetailPage() {
+  const copy = useSiteSection('ProjectDetailPage');
+  const { projects, personalInfo } = useSiteContent();
   const { slug } = useParams();
   const projectIndex = projects.findIndex((project) =>
     [project.slug, project.id, project.legacySlug].includes(slug ?? '')
@@ -30,13 +32,18 @@ export default function ProjectDetailPage() {
   const currentProject = projects[projectIndex];
 
   if (!currentProject) {
-    return <Navigate to="/projects" replace />;
+    return <Navigate to={copy.linkProjects} replace />;
   }
   if (slug === currentProject.legacySlug) {
     return <Navigate to={`/projects/${currentProject.slug}`} replace />;
   }
 
-  const media = projectDetailMedia[currentProject.slug];
+  const content = currentProject.caseStudy;
+  const highlights = currentProject.highlights.map((highlight, index) => ({
+    ...highlight,
+    description: content.highlights[index] ?? highlight.description,
+  }));
+  const media = currentProject.media;
   const nextProject = projects[(projectIndex + 1) % projects.length];
 
   const projectSchema = {
@@ -59,15 +66,14 @@ export default function ProjectDetailPage() {
     ['Focus', currentProject.focus],
     currentProject.techStack
       ? ['Tools', currentProject.techStack.join(', ')]
-      : ['Feature', currentProject.highlights[0].title],
+      : ['Feature', currentProject.highlights[0]?.title || ''],
   ];
 
   return (
     <InnerPageLayout
-      title={currentProject.title}
-      breadcrumb={currentProject.shortTitle || currentProject.title}
-      parentLink="/projects"
-      parentTitle="Projects"
+      title={currentProject.shortTitle || currentProject.title}
+      parentLink={copy.linkProjects}
+      parentTitle={copy.textProjects}
       seoTitle={`${currentProject.title} - Case Study & Deliverables | Rehan Ayaz`}
       seoDesc={currentProject.desc}
       canonicalPath={`/projects/${currentProject.slug}`}
@@ -81,7 +87,7 @@ export default function ProjectDetailPage() {
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="title-design data-width-detail">
                 <h2 className="second-heading mb-0 fade_down">{currentProject.title}</h2>
-                <img src="/assets/images/about/round-shape.png" alt="round-shape" loading="lazy" />
+                <img src={copy.mediaRoundShape} alt={copy.textRoundShape} loading="lazy" />
                 <div className="detail-data-main data-project-center mt-4">
                   <span className="name-contru">{currentProject.category}</span>
                   <span className="name-contru">{currentProject.tag}</span>
@@ -118,25 +124,25 @@ export default function ProjectDetailPage() {
             {/* Left 8-Column Narrative */}
             <div className="col-xl-8 col-lg-8 col-md-12">
               <p className="text-services-descr fade_down">
-                {currentProject.overview}
+                {content.overview}
               </p>
 
               <div className="main-project-image-data pb-0 mt-5">
-                <h3 className="services-sec-heading-sec fade_down">Project Goals</h3>
+                <h3 className="services-sec-heading-sec fade_down">{copy.textProjectGoals}</h3>
               </div>
               <p className="text-services-descr mt-3 fade_down">
-                {currentProject.objective}
+                {content.objective}
               </p>
 
               {/* Work Overview Images Grid */}
               <div className="box-image-design data-wincd row g-4 my-4">
-                {media?.supporting.map(({ file, alt }) => (
-                  <div className="col-xl-6 col-lg-6 col-md-6" key={file}>
+                {media?.supporting.map(({ image, alt }, index) => (
+                  <div className="col-xl-6 col-lg-6 col-md-6" key={index}>
                     <div className="data-project-redius">
                       <div className="img project-container-image ra-project-image">
                         <div className="img-container">
                           <img
-                            src={`/assets/images/project-details/${currentProject.slug}/${file}`}
+                            src={image}
                             alt={alt}
                             width="1536"
                             height="1024"
@@ -151,11 +157,11 @@ export default function ProjectDetailPage() {
                 ))}
               </div>
 
-              <h3 className="services-sec-heading-sec fade_down">What I Did</h3>
-              <p className="text-services-descr fade_down">{currentProject.solution}</p>
+              <h3 className="services-sec-heading-sec fade_down">{copy.textWhatIDid}</h3>
+              <p className="text-services-descr fade_down">{content.solution}</p>
 
-              <h3 className="services-sec-heading-sec mt-4 fade_down">Key Highlights</h3>
-              <ProjectHighlights highlights={currentProject.highlights} />
+              <h3 className="services-sec-heading-sec mt-4 fade_down">{copy.textKeyHighlights}</h3>
+              <ProjectHighlights highlights={highlights} />
 
               {/* Next Project Link Card matching Layout-2 */}
               <div className="line-design my-4"></div>
@@ -163,7 +169,7 @@ export default function ProjectDetailPage() {
                 to={`/projects/${nextProject.slug}`}
                 className="main-sec-design-hover text-decoration-none d-block"
               >
-                <p>NEXT CASE STUDY</p>
+                <p>{copy.textNextCaseStudy}</p>
                 <h2 className="second-heading mb-1">{nextProject.title}</h2>
                 <div className="desing-project-mag flex-wrap">
                   <span className="name-contru">{nextProject.category}</span>
@@ -176,11 +182,11 @@ export default function ProjectDetailPage() {
             {/* Right 4-Column Sticky Project Information Sidebar */}
             <div className="col-xl-4 col-lg-4 col-md-6 col-sm-12">
               <div className="position-sticky" style={{ top: '100px' }}>
-                <p className="services-sec-heading-sec">Project Information:</p>
+                <p className="services-sec-heading-sec">{copy.textProjectInformation}</p>
                 <div className="detail-over">
                   {projectDetails.map(([label, value], index) => (
                     <div className={`project-name-detail${index === projectDetails.length - 1 ? ' border-0 pb-0' : ''}`} key={label}>
-                      <p>{label}:</p>
+                      <p>{label}{copy.textundefined}</p>
                       <span>{value}</span>
                     </div>
                   ))}
@@ -188,16 +194,16 @@ export default function ProjectDetailPage() {
 
                 {/* Direct Consultation Box matching Layout-2 */}
                 <div className="get-touch-design-box mt-4">
-                  <Link to="/" className="logo-service text-decoration-none">
-                    <p>Rehan</p> Ayaz
+                  <Link to={copy.linkundefined} className="logo-service text-decoration-none">
+                    <p>{copy.textRehan}</p>{copy.textAyaz}
                   </Link>
                   <p className="services-sec-heading-sec mb-4">
-                    Reach out to get started about your design and development needs?
+                    {copy.textReachOutToGetStartedAbout}
                   </p>
-                  <Link to="/contact" className="get-touch-btn text-decoration-none text-center" data-button-motion>
-                    <ButtonLabel>Get In Touch</ButtonLabel>
+                  <Link to={copy.linkContact} className="get-touch-btn text-decoration-none text-center" data-button-motion>
+                    <ButtonLabel>{copy.textGetInTouch}</ButtonLabel>
                   </Link>
-                  <img src="/assets/images/services/bottom-left.png" alt="bottom-left" loading="lazy" />
+                  <img src={copy.mediaBottomLeft} alt={copy.textBottomLeft} loading="lazy" />
                 </div>
               </div>
             </div>

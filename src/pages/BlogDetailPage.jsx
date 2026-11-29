@@ -11,20 +11,24 @@
 
 import React from 'react';
 import ButtonLabel from "../components/ButtonLabel";
+import FormattedText from '../components/FormattedText.jsx';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
 import ContactCtaSection from '../components/ContactCtaSection';
-import { blogs, personalInfo } from '../data/portfolioData';
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 export default function BlogDetailPage() {
+  const copy = useSiteSection('BlogDetailPage');
+  const { blogs, personalInfo } = useSiteContent();
   const { slug } = useParams();
   const blogIndex = blogs.findIndex((b) => b.slug === slug || b.id === slug);
-  const currentPost = blogIndex !== -1 ? blogs[blogIndex] : blogs[0];
+  const currentPost = blogs[blogIndex];
 
   if (!currentPost) {
-    return <Navigate to="/blog" replace />;
+    return <Navigate to={copy.linkBlog} replace />;
   }
 
+  const article = currentPost.body;
   const nextPost = blogs[(blogIndex + 1) % blogs.length];
   const recentPosts = blogs.filter((b) => b.id !== currentPost.id).slice(0, 3);
 
@@ -44,10 +48,10 @@ export default function BlogDetailPage() {
 
   return (
     <InnerPageLayout
-      title="Blog Details"
-      breadcrumb="Blog Details"
-      parentLink="/blog"
-      parentTitle="Blogs Grid"
+      title={copy.textBlogDetails}
+      breadcrumb={copy.textBlogDetails}
+      parentLink={copy.linkBlog}
+      parentTitle={copy.textBlogsGrid}
       seoTitle={`${currentPost.title} | Rehan Ayaz`}
       seoDesc={currentPost.excerpt}
       canonicalPath={`/blog/${currentPost.slug}`}
@@ -65,23 +69,23 @@ export default function BlogDetailPage() {
               <div className="lebal-data-set my-4">
                 <div className="data-fact-block">
                   <div className="blog-filed">
-                    <img src="/assets/images/blog/blog-price.png" alt="category" />
+                    <img src={copy.mediaCategory} alt={copy.textCategory} />
                     <p>{currentPost.category}</p>
                   </div>
                   <div className="blog-filed">
-                    <img src="/assets/images/blog/disc.png" alt="read-time" />
+                    <img src={copy.mediaReadTime} alt={copy.textReadTime} />
                     <p>{currentPost.readTime || '6 min read'}</p>
                   </div>
                 </div>
                 <div className="data-fact-block">
                   <div className="blog-filed">
-                    <img src="/assets/images/blog/time.png" alt="date" />
+                    <img src={copy.mediaDate} alt={copy.textDate} />
                     <p>{currentPost.date || 'November 2026'}</p>
                   </div>
                   <div className="blog-filed">
                     <img
-                      src="/assets/images/favicon.ico"
-                      alt="author avatar"
+                      src={copy.mediaAuthorAvatar}
+                      alt={copy.textAuthorAvatar}
                       style={{ width: '18px', height: '18px', borderRadius: '50%' }}
                     />
                     <p>{currentPost.author || 'Rehan Ayaz'}</p>
@@ -92,7 +96,7 @@ export default function BlogDetailPage() {
               {/* Main Cover Illustration */}
               <div className="image-design-under data-blogred p-0 mb-4">
                 <div className="blog-ledt">
-                  <img src="/assets/images/blog/left-deta.png" alt="" loading="lazy" />
+                  <img src={copy.mediaLeftDetaPng} alt="" loading="lazy" />
                 </div>
                 <div className="img services-main-detail-img">
                   <div className="img-container">
@@ -106,7 +110,7 @@ export default function BlogDetailPage() {
                   </div>
                 </div>
                 <div className="blog-ledt-bottom">
-                  <img src="/assets/images/blog/left-deta.png" alt="" loading="lazy" />
+                  <img src={copy.mediaLeftDetaPng} alt="" loading="lazy" />
                 </div>
               </div>
 
@@ -118,15 +122,12 @@ export default function BlogDetailPage() {
 
               <div className="sec-text-desc my-4">
                 <h3 className="services-sec-heading-sec text-blog-desc fade_down">
-                  Why Clean Architecture &amp; Performance Matter
+                  {article.heading}
                 </h3>
               </div>
 
               <p className="text-services-descr fade_down">
-                Building a website isn't just about assembling visual blocks — it's about
-                architecting a durable digital asset. By prioritizing sub-second initial paint times,
-                semantic markup, and modular code, we ensure your users experience seamless
-                interactions while search engines reward your domain with superior organic rankings.
+                <FormattedText value={article.firstParagraph} />
               </p>
 
               {/* 2 Sub-Images matching Layout-2 */}
@@ -135,8 +136,8 @@ export default function BlogDetailPage() {
                   <div className="detail-image">
                     <div className="img-container">
                       <img
-                        src="/assets/images/blog/image-under-2.png"
-                        alt="Architecture diagram"
+                        src={article.leftImage}
+                        alt={article.leftAlt}
                         className="img-fluid w-100"
                         loading="lazy"
                       />
@@ -147,8 +148,8 @@ export default function BlogDetailPage() {
                   <div className="detail-image img">
                     <div className="img-container">
                       <img
-                        src="/assets/images/blog/image-under-3.png"
-                        alt="Code performance"
+                        src={article.rightImage}
+                        alt={article.rightAlt}
                         className="img-fluid w-100"
                         loading="lazy"
                       />
@@ -158,58 +159,41 @@ export default function BlogDetailPage() {
               </div>
 
               <p className="text-services-descr fade_down">
-                Step into an ecosystem where technical precision meets high conversion. With
-                rigorous Core Web Vitals optimization and fluid micro-interactions, we eliminate
-                friction points across every customer touchpoint.
+                <FormattedText value={article.secondParagraph} />
               </p>
 
               {/* Layout-2 Blockquote */}
               <div className="quite-detail data-mices my-4">
-                <img src="/assets/images/blog/quite.png" alt="quote" loading="lazy" />
+                <img src={copy.mediaQuote} alt={copy.textQuote} loading="lazy" />
                 <div className="bloger-quite">
                   <h3 className="text-quite">
-                    "Engineering excellence is not an accident; it is the deliberate result of clean
-                    architecture, disciplined standards, and continuous performance refinement."
+                    {article.quote}
                   </h3>
                   <div className="design-bloger-name">
                     <div className="line-bloger"></div>
-                    <p>Rehan Ayaz</p>
+                    <p>{article.quoteAuthor}</p>
                   </div>
                 </div>
               </div>
 
               <div className="sec-text-desc my-4">
                 <h3 className="services-sec-heading-sec text-blog-desc fade_down">
-                  Key Engineering Takeaways
+                  {article.takeawaysHeading}
                 </h3>
               </div>
 
               {/* Checklist matching Layout-2 */}
               <div className="click-text mb-4">
-                <div className="data-click">
-                  <img src="/assets/images/blog/click.png" alt="check" />
-                  <p>
-                    Modular component design allows rapid feature iteration without code regression.
-                  </p>
-                </div>
-                <div className="data-click">
-                  <img src="/assets/images/blog/click.png" alt="check" />
-                  <p>
-                    Sub-second load times directly correlate with higher checkout conversion rates.
-                  </p>
-                </div>
-                <div className="data-click">
-                  <img src="/assets/images/blog/click.png" alt="check" />
-                  <p>
-                    Semantic HTML5 and JSON-LD schemas establish resilient search visibility.
-                  </p>
-                </div>
+                {article.takeaways.map((item, index) => (
+                  <div className="data-click" key={index}>
+                    <img src={copy.mediaCheck} alt={copy.textCheck} />
+                    <p>{item}</p>
+                  </div>
+                ))}
               </div>
 
               <p className="text-services-descr fade_down">
-                Turn your web platform into your hardest-working business asset. Whether starting
-                fresh or re-engineering legacy code, technical precision delivers lasting competitive
-                advantage.
+                <FormattedText value={article.closing} />
               </p>
 
               {/* Next Post Link matching Layout-2 */}
@@ -217,30 +201,30 @@ export default function BlogDetailPage() {
                 to={`/blog/${nextPost.slug}`}
                 className="image-transpodirt text-decoration-none d-block my-5"
               >
-                <p>NEXT POST</p>
+                <p>{copy.textNextPost}</p>
                 <h2 className="second-heading mb-0 color-mode">{nextPost.title}</h2>
               </Link>
 
               {/* Author Overview Box using /assets/images/favicon.ico */}
               <div className="sec-text-desc my-4">
-                <h3 className="services-sec-heading-sec text-blog-desc fade_down">About the Author</h3>
+                <h3 className="services-sec-heading-sec text-blog-desc fade_down">{copy.textAboutTheAuthor}</h3>
               </div>
               <div className="comment-deta mb-5">
                 <div className="comment-detail d-flex align-items-start gap-3 p-4 border" style={{ backgroundColor: 'var(--sub-background)' }}>
                   <div className="image-comment">
                     <img
-                      src="/assets/images/favicon.ico"
-                      alt="Rehan Ayaz"
+                      src={copy.mediaAuthorAvatar}
+                      alt={copy.textRehanAyaz}
                       style={{ width: '56px', height: '56px', borderRadius: '50%' }}
                     />
                   </div>
                   <div className="design-dated-comment">
                     <div className="top-data-comment mb-2">
-                      <p className="fw-bold m-0">Written by Rehan Ayaz</p>
-                      <span className="small text-muted">Full-Stack Web Developer &amp; WordPress Specialist</span>
+                      <p className="fw-bold m-0">{copy.textWrittenByRehanAyaz}</p>
+                      <span className="small text-muted">{copy.textFullStackWebDeveloperWordpressSpecialist}</span>
                     </div>
                     <p className="comment-data-desc m-0 small text-muted" style={{ lineHeight: '24px' }}>
-                      Rehan Ayaz specializes in modern React frontends, high-converting WooCommerce stores, and speed optimization for clients worldwide.
+                      {copy.multilineRehanAyazSpecializesInModernReact}
                     </p>
                   </div>
                 </div>
@@ -252,7 +236,7 @@ export default function BlogDetailPage() {
               <aside className="position-sticky" style={{ top: '100px' }}>
                 {/* Recent Articles Widget */}
                 <div className="border p-4 mb-4" style={{ backgroundColor: 'var(--sub-background)' }}>
-                  <p className="services-sec-heading-sec mb-3">Recent Articles:</p>
+                  <p className="services-sec-heading-sec mb-3">{copy.textRecentArticles}</p>
                   <div className="d-flex flex-column gap-3">
                     {recentPosts.map((rPost) => (
                       <Link
@@ -269,7 +253,7 @@ export default function BlogDetailPage() {
 
                 {/* Tags Widget */}
                 <div className="border p-4 mb-4" style={{ backgroundColor: 'var(--sub-background)' }}>
-                  <p className="services-sec-heading-sec mb-3">Article Tags:</p>
+                  <p className="services-sec-heading-sec mb-3">{copy.textArticleTags}</p>
                   <div className="d-flex flex-wrap gap-2">
                     {(currentPost.tags || ['React', 'WordPress', 'Next.js', 'SEO', 'Architecture']).map(
                       (tag, tIdx) => (
@@ -287,18 +271,18 @@ export default function BlogDetailPage() {
 
                 {/* Direct Consultation Box matching Layout-2 */}
                 <div className="get-touch-design-box">
-                  <Link to="/" className="logo-service text-decoration-none">
-                    <p>Rehan</p> Ayaz
+                  <Link to={copy.linkundefined} className="logo-service text-decoration-none">
+                    <p>{copy.textRehan}</p>{copy.textAyaz}
                   </Link>
                   <p className="services-sec-heading-sec mb-4">
-                    Have questions about architecting your next web application?
+                    {copy.textHaveQuestionsAboutArchitectingYourNext}
                   </p>
-                  <Link to="/contact" className="get-touch-btn text-decoration-none text-center" data-button-motion>
-                    <ButtonLabel>Get In Touch</ButtonLabel>
+                  <Link to={copy.linkContact} className="get-touch-btn text-decoration-none text-center" data-button-motion>
+                    <ButtonLabel>{copy.textGetInTouch}</ButtonLabel>
                   </Link>
                   <img
-                    src="/assets/images/services/bottom-left.png"
-                    alt="bottom-left"
+                    src={copy.mediaBottomLeft}
+                    alt={copy.textBottomLeft}
                     loading="lazy"
                   />
                 </div>

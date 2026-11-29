@@ -1,79 +1,82 @@
 import React from 'react';
 import ButtonLabel from "./ButtonLabel";
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 /**
  * Hero component showcasing main introduction, availability status indicator,
  * avatar visual composition, and social contact links.
  */
 export default function Hero() {
+  const copy = useSiteSection('Hero');
+  const profile = useSiteContent().personalInfo;
   return (
     <section className="ra-hero hero" id="hero">
       <div className="ra-bottom-dummy-data bottom-dummy-data">
-        <img src="assets/images/hero/bottom-data-hero.png" alt="" />
+        <img src={copy.mediaBottomDataHeroPng} alt="" />
       </div>
       <div className="container">
-        <h1 className="ra-heading-one heading-one up-down-2">Web Developer</h1>
+        <h1 className="ra-heading-one heading-one up-down-2">{copy.textWebDeveloper}</h1>
         <div className="ra-all-mens all-mens">
           <div className="ra-left-blue left-blue">
-            <img src="assets/images/header/bottom-td.png" alt="" />
+            <img src={copy.mediaBottomTdPng} alt="" />
           </div>
           <div className="ra-left-black left-black">
-            <img src="assets/images/header/top-left.png" alt="" />
+            <img src={copy.mediaTopLeftPng} alt="" />
           </div>
           <div className="ra-data-men-boy data-men-boy">
             <img
-              src="/assets/images/header/mens.webp"
-              alt="Rehan Ayaz"
+              src={copy.mediaRehanAyaz}
+              alt={profile.name}
               fetchpriority="high"
               loading="eager"
               decoding="async"
             />
           </div>
           <div className="ra-right-black right-black">
-            <img src="assets/images/header/top-right.png" alt="" />
+            <img src={copy.mediaTopRightPng} alt="" />
           </div>
           <div className="ra-right-blue right-blue">
-            <img src="assets/images/header/bottom-dt.png" alt="" />
+            <img src={copy.mediaBottomDtPng} alt="" />
           </div>
           <a
-            href="https://wa.me/923260735090"
+            href={(profile.whatsappUrl)}
             className="ra-btn-design btn-design" data-button-motion
-            aria-label="Hire me"
+            aria-label={copy.textHireMe}
             style={{ textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}
           >
-            <ButtonLabel>hire me!</ButtonLabel>
+            <ButtonLabel>{copy.textHireMe2}</ButtonLabel>
           </a>
           <div className="ra-online-free online-free">
             <div className="ra-online-dot online-dot" />
-            <p>Available for freelance</p>
+            <p>{copy.textAvailableForFreelance}</p>
           </div>
         </div>
         <div className="row justify-content-between align-items-center ra-data-name-lofter data-name-lofter">
           <div className="col-lg-6 col-md-12 col-12">
             <div className="ra-main-scokted main-scokted">
-              <h2 className="ra-data-name-med data-name-med">Hey! I'm</h2>
-              <h3 className="ra-data-name-high data-name-high">Rehan Ayaz</h3>
+              <h2 className="ra-data-name-med data-name-med">{copy.textHeyIM}</h2>
+              <h3 className="ra-data-name-high data-name-high">{profile.name}</h3>
             </div>
           </div>
           <div className="col-lg-6 col-md-12 col-12">
             <div className="ra-main-desc main-desc">
-              Professional Web Developer &amp; WordPress Specialist with over 2 years of experience building responsive, easy-to-manage websites.
+              {copy.multilineProfessionalWebDeveloperWordpressSpecialistWith}
             </div>
           </div>
         </div>
       </div>
-      <a href="mailto:hello@rehanayaz.com" className="ra-rotate rotate">hello@rehanayaz.com</a>
+      <a href={('mailto:' + profile.email)} className="ra-rotate rotate">{(profile.email)}</a>
       <div className="ra-hero-social-media hero-social-media">
-        <a href="https://www.facebook.com/rehan.ayaz.399" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <a href={(profile.social.facebook)} target="_blank" rel="noopener noreferrer" aria-label={copy.textFacebook}>
           <i className="ri-facebook-fill" />
         </a>
-        <a href="https://www.linkedin.com/in/rehan-ayaz/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <a href={(profile.social.linkedin)} target="_blank" rel="noopener noreferrer" aria-label={copy.textLinkedin}>
           <i className="ri-linkedin-fill" />
         </a>
-        <a href="https://wa.me/923260735090" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <a href={(profile.whatsappUrl)} target="_blank" rel="noopener noreferrer" aria-label={copy.textWhatsapp}>
           <i className="ri-whatsapp-line" />
         </a>
-        <a href="https://share.google/utjvSBhLUilRx9qRa" target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile">
+        <a href={(profile.social.google)} target="_blank" rel="noopener noreferrer" aria-label={copy.textGoogleBusinessProfile}>
           <i className="ri-google-fill" />
         </a>
       </div>

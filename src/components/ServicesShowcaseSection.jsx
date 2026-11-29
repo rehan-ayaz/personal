@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useSiteSection } from '../data/SiteContent.jsx';
 
 const servicesData = [
   {
     id: "card-L0",
     pair: 0,
     side: "left",
-    title: "AI & Intelligent Automation",
-    description: "Smart AI agents, custom LLM solutions, and automated intelligent workflows designed to scale business operations effortlessly.",
     svgPaths: [
       "M35.9,59.8V.5",
       "M30,59.7V.4",
@@ -30,8 +29,6 @@ const servicesData = [
     id: "card-R0",
     pair: 0,
     side: "right",
-    title: "Website Design & Development",
-    description: "Bespoke, high-performance websites engineered with pixel-perfect UI/UX, fluid micro-interactions, and scalable clean code.",
     svgPaths: [
       "M2,7 C2,4.2 4.2,2 7,2 H53 C55.8,2 58,4.2 58,7 V53 C58,55.8 55.8,58 53,58 H7 C4.2,58 2,55.8 2,53 Z",
       "M2,15 H58",
@@ -53,8 +50,6 @@ const servicesData = [
     id: "card-L1",
     pair: 1,
     side: "left",
-    title: "Mobile App Design & Development",
-    description: "Native & cross-platform iOS and Android mobile apps crafted for speed, seamless gestures, and immersive user journeys.",
     svgPaths: [
       "M16,6 C16,3.8 17.8,2 20,2 H40 C42.2,2 44,3.8 44,6 V54 C44,56.2 42.2,58 40,58 H20 C17.8,58 16,56.2 16,54 Z",
       "M19,8 C19,5.8 20.8,4 23,4 H37 C39.2,4 41,5.8 41,8 V52 C41,54.2 39.2,56 37,56 H23 C20.8,56 19,54.2 19,52 Z",
@@ -76,8 +71,6 @@ const servicesData = [
     id: "card-R1",
     pair: 1,
     side: "right",
-    title: "SaaS Application Development",
-    description: "Robust multi-tenant cloud platforms, scalable SaaS architectures, secure API ecosystems, and conversion-focused dashboards.",
     svgPaths: [
       "M30,2 L56,16.5 V43.5 L30,58 L4,43.5 V16.5 Z",
       "M30,8 L50,19.5 V39.5 L30,51 L10,39.5 V19.5 Z",
@@ -92,6 +85,7 @@ const servicesData = [
 ];
 
 export default function ServicesShowcaseSection() {
+  const copy = useSiteSection('ServicesShowcaseSection');
   const spacerRef = useRef(null);
   const sectionRef = useRef(null);
   const cardRefs = useRef({});
@@ -431,16 +425,16 @@ export default function ServicesShowcaseSection() {
       >
         {/* Corner Accents matching Services section */}
         <div className="service-top-left">
-          <img src="/assets/images/services/top-left.png" alt="" loading="lazy" decoding="async" />
+          <img src={copy.mediaTopLeftPng} alt="" loading="lazy" decoding="async" />
         </div>
         <div className="service-top-right">
-          <img src="/assets/images/services/top-left.png" alt="" loading="lazy" decoding="async" />
+          <img src={copy.mediaTopLeftPng} alt="" loading="lazy" decoding="async" />
         </div>
         <div className="service-bottom-right">
-          <img src="/assets/images/services/top-left.png" alt="" loading="lazy" decoding="async" />
+          <img src={copy.mediaTopLeftPng} alt="" loading="lazy" decoding="async" />
         </div>
         <div className="service-bottom-left">
-          <img src="/assets/images/services/bottom-left.png" alt="" loading="lazy" decoding="async" />
+          <img src={copy.mediaBottomLeftPng} alt="" loading="lazy" decoding="async" />
         </div>
 
         {/* Authentic Background Thunder Audio with Multiple Local Fallbacks */}
@@ -455,15 +449,15 @@ export default function ServicesShowcaseSection() {
             }
           }}
         >
-          <source src="/assets/audio/thunder.mp3" type="audio/mpeg" />
-          <source src="assets/audio/thunder.mp3" type="audio/mpeg" />
+          <source src={copy.mediaThunderMp3} type="audio/mpeg" />
+          <source src={copy.mediaThunderMp32} type="audio/mpeg" />
         </audio>
 
         {/* Background Atmosphere Video & Lighting */}
         <div className="services-video-wrap">
           <video
             ref={videoRef}
-            src="/video/homepage-services-video.mp4"
+            src={copy.mediaHomepageServicesVideoMp4}
             muted
             loop
             playsInline
@@ -483,7 +477,7 @@ export default function ServicesShowcaseSection() {
             >
               <div className="svc-card-inner">
                 <div className="svc-card-top">
-                  <h3 className="svc-card-title">{s.title}</h3>
+                  <h3 className="svc-card-title">{copy.cards[s.id].title}</h3>
                   <svg
                     viewBox="0 0 60 60"
                     xmlns="http://www.w3.org/2000/svg"
@@ -501,7 +495,7 @@ export default function ServicesShowcaseSection() {
                     ))}
                   </svg>
                 </div>
-                <p className="svc-card-desc">{s.description}</p>
+                <p className="svc-card-desc">{copy.cards[s.id].description}</p>
               </div>
             </div>
           ))}
@@ -558,10 +552,10 @@ export default function ServicesShowcaseSection() {
 
           {/* Central Bold Stacked Typography */}
           <div className="services-marquee-block">
-            <h2 className="services-marquee-line">A.I.</h2>
-            <h2 className="services-marquee-line">Websites</h2>
-            <h2 className="services-marquee-line">Mobile Apps</h2>
-            <h2 className="services-marquee-line">SaaS Apps</h2>
+            <h2 className="services-marquee-line">{copy.textAI}</h2>
+            <h2 className="services-marquee-line">{copy.textWebsites}</h2>
+            <h2 className="services-marquee-line">{copy.textMobileApps}</h2>
+            <h2 className="services-marquee-line">{copy.textSaasApps}</h2>
           </div>
 
           {/* Symmetrical Bottom Spacer (replaces removed tagline & button to keep marquee vertically centered) */}

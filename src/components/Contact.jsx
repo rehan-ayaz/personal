@@ -5,6 +5,7 @@
  */
 import React, { useState, useRef, useEffect } from 'react';
 import ButtonLabel from "./ButtonLabel";
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 function CustomSelect({ name, id, placeholder, options, value, onChange }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -107,22 +108,28 @@ function CustomSelect({ name, id, placeholder, options, value, onChange }) {
 }
 
 export default function Contact(props) {
+  const copy = useSiteSection('Contact');
+  const profile = useSiteContent().personalInfo;
+  function sendToWhatsApp(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const name = fields.get('username') || '';
+    const email = fields.get('email') || '';
+    const project = fields.get('interested_project');
+    const budget = fields.get('budget');
+    const message = fields.get('message');
+    let text = 'Hello ' + profile.brandFirstName + ', my name is ' + name + ' (' + email + ').';
+    if (project) text += ' Interested in: ' + project + '.';
+    if (budget) text += ' Budget: ' + budget + '.';
+    if (message) text += ' Message: ' + message;
+    window.open(profile.whatsappUrl.replace(/\/$/, '') + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+  }
   const [interestedProject, setInterestedProject] = useState('');
   const [budget, setBudget] = useState('');
 
-  const projectOptions = [
-    { value: 'wordpress_website', label: 'WordPress Website' },
-    { value: 'ecommerce_store', label: 'E-Commerce Store' },
-    { value: 'speed_optimization', label: 'Speed Optimization' },
-    { value: 'custom_web_development', label: 'Custom Web Development' },
-  ];
+  const projectOptions = copy.listProjectoptions;
 
-  const budgetOptions = [
-    { value: '500-1000', label: '$500 - $1,000' },
-    { value: '1000-3000', label: '$1,000 - $3,000' },
-    { value: '3000-5000', label: '$3,000 - $5,000' },
-    { value: '5000-10000', label: '$5,000 - $10,000' },
-  ];
+  const budgetOptions = copy.listBudgetoptions;
 
   return (
     <>
@@ -132,42 +139,42 @@ export default function Contact(props) {
           <div className="container">
             <div className="row ra-contact-design contact-design ">
               <div className="ra-top-design-contact top-design-contact">
-                <img src="assets/images/about/right-peack.png" alt="" loading="lazy" decoding="async" />
+                <img src={copy.mediaRightPeackPng} alt="" loading="lazy" decoding="async" />
               </div>
               <div className="ra-right-design-contact right-design-contact">
-                <img src="assets/images/about/bottom-right.png" alt="" loading="lazy" decoding="async" />
+                <img src={copy.mediaBottomRightPng} alt="" loading="lazy" decoding="async" />
               </div>
               <div className="ra-center-image center-image">
-                <img src="assets/images/contact/top-center.png" alt="" loading="lazy" decoding="async" />
+                <img src={copy.mediaTopCenterPng} alt="" loading="lazy" decoding="async" />
               </div>
               <div className="ra-wave-image wave-image">
-                <img src="assets/images/contact/wave.png" alt="" loading="lazy" decoding="async" />
+                <img src={copy.mediaWavePng} alt="" loading="lazy" decoding="async" />
               </div>
               <div className="col-lg-6 col-md-12 col-sm-12">
                 <div className="ra-contact-data contact-data">
-                  <h2 className="ra-second-heading second-heading ra-data-text data-text">If you have any project in mind.</h2>
-                  <p className="ra-contact-desc contact-desc fade_down">Have a project in mind, a question, or just want to say hello? Feel free to reach out!</p>
-                  <a href="mailto:hello@rehanayaz.com" className="ra-mail-contact mail-contact fade_down">
+                  <h2 className="ra-second-heading second-heading ra-data-text data-text">{copy.textIfYouHaveAnyProjectIn}</h2>
+                  <p className="ra-contact-desc contact-desc fade_down">{copy.textHaveAProjectInMindA}</p>
+                  <a href={('mailto:' + profile.email)} className="ra-mail-contact mail-contact fade_down">
                     <div className="ra-image-contact image-contact">
-                      <img src="assets/images/contact/mail.svg" alt="mail" loading="lazy" decoding="async" />
+                      <img src={copy.mediaMail} alt={copy.textMail} loading="lazy" decoding="async" />
                     </div>
-                    <p>hello@rehanayaz.com</p>
+                    <p>{(profile.email)}</p>
                   </a>
-                  <a href="tel:+923260735090" className="ra-mail-contact mail-contact ra-data-call data-call fade_down">
+                  <a href={('tel:' + profile.phone.replace(/[^+\d]/g, ''))} className="ra-mail-contact mail-contact ra-data-call data-call fade_down">
                     <div className="ra-image-contact image-contact">
-                      <img src="assets/images/contact/call.svg" alt="call" loading="lazy" decoding="async" />
+                      <img src={copy.mediaCall} alt={copy.textCall} loading="lazy" decoding="async" />
                     </div>
-                    <p>+92 326 0735090</p>
+                    <p>{(profile.phone)}</p>
                   </a>
                 </div>
               </div>
               <div className="col-lg-6 col-md-12 col-sm-12">
                 <div className="ra-relative-box relative-box">
-                  <form className="ra-main-contact main-contact">
+                  <form className="ra-main-contact main-contact" onSubmit={sendToWhatsApp}>
                     <div className="ra-contact-page contact-page">
                       <div className="ra-title-contact-page title-contact-page">
-                        <h3>Send Us a Message</h3>
-                        <p>Give us a chance to serve and bring magic to your brand.</p>
+                        <h3>{copy.textSendUsAMessage}</h3>
+                        <p>{copy.textGiveUsAChanceToServe}</p>
                       </div>
 
                       {/* Contact Form Grid: Half-Half for Name, Email, Interested In, Budget; Full Width for Your Request */}
@@ -179,7 +186,7 @@ export default function Contact(props) {
                             name="username"
                             autoComplete="name"
                             className="ra-input-fiels input-fiels"
-                            placeholder="Enter Name"
+                            placeholder={copy.textEnterName}
                             required
                           />
                         </div>
@@ -191,7 +198,7 @@ export default function Contact(props) {
                             name="email"
                             autoComplete="email"
                             className="ra-input-fiels input-fiels"
-                            placeholder="Enter Email Address"
+                            placeholder={copy.textEnterEmailAddress}
                             required
                           />
                         </div>
@@ -199,11 +206,11 @@ export default function Contact(props) {
                         {/* Row 2, Left: Interested In */}
                         <div className="ra-contact-field-half contact-field-half">
                           <div className="ra-interes-contact interes-contact">
-                            <label htmlFor="interested_project">I'm interested in:</label>
+                            <label htmlFor="interested_project">{copy.textIMInterestedIn}</label>
                             <CustomSelect
                               name="interested_project"
                               id="interested_project"
-                              placeholder="Select project"
+                              placeholder={copy.textSelectProject}
                               options={projectOptions}
                               value={interestedProject}
                               onChange={setInterestedProject}
@@ -214,11 +221,11 @@ export default function Contact(props) {
                         {/* Row 2, Right: Budget */}
                         <div className="ra-contact-field-half contact-field-half">
                           <div className="ra-interes-contact interes-contact">
-                            <label htmlFor="budget">My budget is:</label>
+                            <label htmlFor="budget">{copy.textMyBudgetIs}</label>
                             <CustomSelect
                               name="budget"
                               id="budget"
-                              placeholder="Select budget"
+                              placeholder={copy.textSelectBudget}
                               options={budgetOptions}
                               value={budget}
                               onChange={setBudget}
@@ -229,12 +236,12 @@ export default function Contact(props) {
                         {/* Row 3, Full Width: Your Request */}
                         <div className="ra-contact-field-full contact-field-full">
                           <div className="ra-interes-contact interes-contact">
-                            <label htmlFor="message">Your Request:</label>
+                            <label htmlFor="message">{copy.textYourRequest}</label>
                             <div className="ra-selcted-area selcted-area">
                               <textarea
                                 rows="4"
                                 cols="50"
-                                placeholder="Write here..."
+                                placeholder={copy.textWriteHere}
                                 className="ra-custom-textarea custom-textarea border-0"
                                 name="message"
                                 id="message"
@@ -245,7 +252,7 @@ export default function Contact(props) {
                         </div>
                       </div>
                     </div>
-                    <button className="ra-btn-mark btn-mark" data-button-motion type="submit"><ButtonLabel>Submit</ButtonLabel></button>
+                    <button className="ra-btn-mark btn-mark" data-button-motion type="submit"><ButtonLabel>{copy.textSubmit}</ButtonLabel></button>
                   </form>
                 </div>
               </div>

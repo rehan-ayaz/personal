@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { sendWebsiteInquiry } from '../data/site-api.js';
 import ButtonLabel from "./ButtonLabel";
-import { personalInfo } from '../data/portfolioData';
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 /**
  * @file ContactCtaSection.jsx
@@ -9,6 +10,8 @@ import { personalInfo } from '../data/portfolioData';
  * Features verified Rehan Ayaz direct channels on the left and an interactive inquiry form on the right.
  */
 export default function ContactCtaSection() {
+  const copy = useSiteSection('ContactCtaSection');
+  const { personalInfo } = useSiteContent();
   const [formData, setFormData] = useState({
     username: '',
     email: '',
@@ -18,16 +21,26 @@ export default function ContactCtaSection() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [failure, setFailure] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setFailure('');
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      await sendWebsiteInquiry({
+        name: formData.username, email: formData.email, message: formData.message,
+        project: copy.projectOptions.find(item => item.value === formData.project_type)?.label,
+        budget: copy.budgetOptions.find(item => item.value === formData.budget)?.label,
+      });
       setSubmitted(true);
       setFormData({ username: '', email: '', project_type: '', budget: '', message: '' });
-    }, 600);
-  };
+    } catch (error) {
+      setFailure(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <section className="contact overflow-hidden" id="contact">
@@ -35,35 +48,34 @@ export default function ContactCtaSection() {
         <div className="container">
           <div className="row contact-design">
             <div className="top-design-contact">
-              <img src="/assets/images/about/right-peack.png" alt="right-peack" loading="lazy" />
+              <img src={copy.mediaRightPeack} alt={copy.textRightPeack} loading="lazy" />
             </div>
             <div className="right-design-contact">
-              <img src="/assets/images/about/bottom-right.png" alt="bottom-right" loading="lazy" />
+              <img src={copy.mediaBottomRight} alt={copy.textBottomRight} loading="lazy" />
             </div>
             <div className="center-image">
-              <img src="/assets/images/contact/top-center.png" alt="top-center" loading="lazy" />
+              <img src={copy.mediaTopCenter} alt={copy.textTopCenter} loading="lazy" />
             </div>
             <div className="wave-image">
-              <img src="/assets/images/contact/wave.png" alt="wave" loading="lazy" />
+              <img src={copy.mediaWave} alt={copy.textWave} loading="lazy" />
             </div>
 
             {/* Left Column: Direct Inquiries */}
             <div className="col-lg-6 col-md-12 col-sm-12">
               <div className="contact-data">
-                <h2 className="second-heading data-text fade_down">If you have any project in mind.</h2>
+                <h2 className="second-heading data-text fade_down">{copy.textIfYouHaveAnyProjectIn}</h2>
                 <p className="contact-desc fade_down">
-                  Have a web development project, WordPress upgrade, or custom web application in mind?
-                  Let's collaborate to bring your vision to life with precision.
+                  {copy.multilineHaveAWebDevelopmentProjectWordpress}
                 </p>
                 <a href={`mailto:${personalInfo.email}`} className="mail-contact fade_down">
                   <div className="image-contact">
-                    <img src="/assets/images/contact/mail.svg" alt="mail" />
+                    <img src={copy.mediaMail} alt={copy.textMail} />
                   </div>
                   <p>{personalInfo.email}</p>
                 </a>
                 <a href={personalInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mail-contact data-call fade_down">
                   <div className="image-contact">
-                    <img src="/assets/images/contact/call.svg" alt="call" />
+                    <img src={copy.mediaCall} alt={copy.textCall} />
                   </div>
                   <p>{personalInfo.phone}</p>
                 </a>
@@ -78,9 +90,9 @@ export default function ContactCtaSection() {
                     <div className="mb-3">
                       <i className="ri-checkbox-circle-fill text-success" style={{ fontSize: '48px' }}></i>
                     </div>
-                    <h3 className="h5 mb-2" style={{ fontFamily: '"Marcellus", serif' }}>Thank You!</h3>
+                    <h3 className="h5 mb-2" style={{ fontFamily: '"Marcellus", serif' }}>{copy.textThankYou}</h3>
                     <p className="small text-muted mb-4">
-                      Your project inquiry has been received. I will review your requirements and respond promptly.
+                      {copy.textYourProjectInquiryHasBeenReceived}
                     </p>
                     <button
                       type="button"
@@ -88,15 +100,15 @@ export default function ContactCtaSection() {
                       className="btn-mark" data-button-motion
                       style={{ cursor: 'pointer' }}
                     >
-                      <ButtonLabel>Send Another Message</ButtonLabel>
+                      <ButtonLabel>{copy.textSendAnotherMessage}</ButtonLabel>
                     </button>
                   </div>
                 ) : (
-                  <form className="main-contact" onSubmit={handleSubmit}>
+                  <form className="main-contact" data-cms-inquiry onSubmit={handleSubmit}>
                     <div className="contact-page">
                       <div className="title-contact-page">
-                        <h3>Send Us a Message</h3>
-                        <span>Give us a chance to serve and bring high-performance results to your brand.</span>
+                        <h3>{copy.textSendUsAMessage}</h3>
+                        <span>{copy.textGiveUsAChanceToServe}</span>
                       </div>
                       <div className="input-form-first">
                         <input
@@ -104,7 +116,7 @@ export default function ContactCtaSection() {
                           name="username"
                           autoComplete="name"
                           className="input-fields"
-                          placeholder="Enter Name"
+                          placeholder={copy.textEnterName}
                           required
                           value={formData.username}
                           onChange={(e) => setFormData({ ...formData, username: e.target.value })}
@@ -114,13 +126,13 @@ export default function ContactCtaSection() {
                           name="email"
                           autoComplete="email"
                           className="input-fields"
-                          placeholder="Enter Email Address"
+                          placeholder={copy.textEnterEmailAddress}
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         />
                         <div className="interes-contact">
-                          <label htmlFor="cta_project_type">I'm interested in:</label>
+                          <label htmlFor="cta_project_type">{copy.textIMInterestedIn}</label>
                           <div className="selcted-area">
                             <select
                               name="project_type"
@@ -130,18 +142,14 @@ export default function ContactCtaSection() {
                               value={formData.project_type}
                               onChange={(e) => setFormData({ ...formData, project_type: e.target.value })}
                             >
-                              <option value="" disabled>Select your interested project</option>
-                              <option value="web_development">Web Development</option>
-                              <option value="wordpress">WordPress & WooCommerce</option>
-                              <option value="ui_ux">UI/UX & Prototyping</option>
-                              <option value="saas">SaaS & Web Applications</option>
-                              <option value="speed_seo">Speed & SEO Optimization</option>
+                              <option value="" disabled>{copy.textSelectYourInterestedProject}</option>
+                              {copy.projectOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                             </select>
-                            <img src="/assets/images/contact/arrow-down.svg" alt="arrow-down" />
+                            <img src={copy.mediaArrowDown} alt={copy.textArrowDown} />
                           </div>
                         </div>
                         <div className="interes-contact">
-                          <label htmlFor="cta_budget">My budget is:</label>
+                          <label htmlFor="cta_budget">{copy.textMyBudgetIs}</label>
                           <div className="selcted-area">
                             <select
                               name="budget"
@@ -151,22 +159,19 @@ export default function ContactCtaSection() {
                               value={formData.budget}
                               onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                             >
-                              <option value="" disabled>Select your project budget</option>
-                              <option value="500-1000">$500 - $1,000</option>
-                              <option value="1000-3000">$1,000 - $3,000</option>
-                              <option value="3000-5000">$3,000 - $5,000</option>
-                              <option value="5000+">$5,000+</option>
+                              <option value="" disabled>{copy.textSelectYourProjectBudget}</option>
+                              {copy.budgetOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                             </select>
-                            <img src="/assets/images/contact/arrow-down.svg" alt="arrow-down" />
+                            <img src={copy.mediaArrowDown} alt={copy.textArrowDown} />
                           </div>
                         </div>
                         <div className="interes-contact">
-                          <label htmlFor="cta_textarea">Your Request:</label>
+                          <label htmlFor="cta_textarea">{copy.textYourRequest}</label>
                           <div className="selcted-area">
                             <textarea
                               rows="4"
                               cols="50"
-                              placeholder="Write here..."
+                              placeholder={copy.textWriteHere}
                               className="custom-textarea border-0"
                               id="cta_textarea"
                               spellCheck="false"
@@ -178,6 +183,7 @@ export default function ContactCtaSection() {
                         </div>
                       </div>
                     </div>
+                    {failure && <p className="text-danger" role="alert">{failure}</p>}
                     <button type="submit" className="btn-mark" data-button-motion disabled={loading}>
                       <ButtonLabel>{loading ? 'Submitting...' : 'Submit'}</ButtonLabel>
                     </button>

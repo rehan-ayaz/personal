@@ -13,26 +13,16 @@ import ButtonLabel from "../components/ButtonLabel";
 import { Link } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
 import ContactCtaSection from '../components/ContactCtaSection';
-import { blogs, personalInfo } from '../data/portfolioData';
+import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
 export default function BlogPage() {
+  const copy = useSiteSection('BlogPage');
+  const { blogs, personalInfo } = useSiteContent();
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const categories = [
-    'All',
-    'Web Engineering',
-    'Content Management',
-    'Performance & SEO',
-  ];
+  const categories = ['All', ...new Set([...copy.listCategories, ...blogs.map(post => post.category)].filter(category => category && category !== 'All'))];
 
-  const blogImages = [
-    '/assets/images/blog/image-5.png',
-    '/assets/images/blog/image-2.png',
-    '/assets/images/blog/image-4.png',
-    '/assets/images/blog/image-1.png',
-    '/assets/images/blog/image-3.png',
-    '/assets/images/blog/image-6.png',
-  ];
+  const blogImages = copy.listBlogimages;
 
   const filteredBlogs =
     selectedCategory === 'All'
@@ -69,10 +59,10 @@ export default function BlogPage() {
 
   return (
     <InnerPageLayout
-      title="Blogs Grid"
-      breadcrumb="Blogs Grid"
-      seoTitle="Blogs & Technical Insights - Web Architecture & WordPress | Rehan Ayaz"
-      seoDesc="Read technical engineering guides, headless WordPress tutorials, and performance optimization case studies written by Rehan Ayaz."
+      title={copy.textBlogsGrid}
+      breadcrumb={copy.textBlogsGrid}
+      seoTitle={copy.textBlogsTechnicalInsightsWebArchitectureWordpress}
+      seoDesc={copy.multilineReadTechnicalEngineeringGuidesHeadlessWordpress}
       canonicalPath="/blog"
       schema={blogListSchema}
     >
@@ -122,7 +112,7 @@ export default function BlogPage() {
                       </div>
                     </div>
                     <p className="time-blog">
-                      {post.date?.toUpperCase() || 'NOVEMBER 2026'} -{' '}
+                      {post.date?.toUpperCase() || 'NOVEMBER 2026'}{copy.textundefined}{' '}
                       {post.category?.toUpperCase() || 'DEVELOPMENT'}
                     </p>
                     <h2 className="blog-name">{post.title}</h2>

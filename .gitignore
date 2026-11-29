@@ -24,6 +24,12 @@ yarn-error.log*
 Thumbs.db
 .env
 .env.local
+.env.*.local
 .vscode/
 .idea/
 vireo-local/
+
+# Private admin data and migration backups
+server/data/
+backup-*.tar
+backup-*.zip
