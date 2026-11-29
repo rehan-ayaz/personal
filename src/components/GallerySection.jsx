@@ -306,6 +306,7 @@ export default function GallerySection() {
                   src={item.src}
                   crossOrigin="anonymous"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </figure>

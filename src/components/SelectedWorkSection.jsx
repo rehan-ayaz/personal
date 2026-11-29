@@ -231,12 +231,14 @@ export default function SelectedWorkSection() {
                           <img
                             alt={proj.title}
                             loading="lazy"
+                            decoding="async"
                             className="d-none d-md-block"
                             src={proj.desktopImg}
                           />
                           <img
                             alt={proj.title}
                             loading="lazy"
+                            decoding="async"
                             className="d-block d-md-none"
                             src={proj.mobileImg}
                           />

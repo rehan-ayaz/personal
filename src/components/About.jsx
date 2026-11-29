@@ -11,7 +11,7 @@ export default function About() {
   return (
     <section className="ra-about about ra-data-padding data-padding" id="about">
       <div className="ra-botter-left botter-left">
-        <img src={copy.mediaBottomLeftPng} alt="" />
+        <img src={copy.mediaBottomLeftPng} alt="" loading="lazy" decoding="async" />
       </div>
       <div className="container">
         <div className="row ra-design-about design-about">
@@ -21,11 +21,11 @@ export default function About() {
               <p className="ra-description-heading description-heading ra-fade-down fade_down">
                 {copy.multilineProfessionalWebDeveloperWordpressSpecialistCreating}
               </p>
-              <img src={copy.mediaRoundShapePng} alt="" />
+              <img src={copy.mediaRoundShapePng} alt="" loading="lazy" decoding="async" />
             </div>
             <div className="ra-img img">
               <div className="ra-img-container img-container">
-                <img src={copy.mediaLaptopAndNotebookOnADesk} alt={copy.textLaptopAndNotebookOnADesk} />
+                <img src={copy.mediaLaptopAndNotebookOnADesk} alt={copy.textLaptopAndNotebookOnADesk} loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -38,11 +38,11 @@ export default function About() {
                 </div>
                 <div className="ra-box-design-right box-design-right">
                   <div className="ra-data-round-data data-round-data">
-                    <img src={copy.mediaRightMen} alt={copy.textRightMen} style={{ width: "680px", maxWidth: "680px" }} />
+                    <img src={copy.mediaRightMen} alt={copy.textRightMen} loading="lazy" decoding="async" style={{ width: "680px", maxWidth: "680px" }} />
                   </div>
                 </div>
                 <div className="ra-round-image-about round-image-about">
-                  <img src={copy.mediaRightRoundPng} alt="" />
+                  <img src={copy.mediaRightRoundPng} alt="" loading="lazy" decoding="async" />
                 </div>
               </div>
               <a

@@ -43,7 +43,7 @@ export const siteCopy = {
     "mediaRightMen": {
       "label": "Image or media — right-men",
       "kind": "media",
-      "value": "assets/images/about/right-men.png"
+      "value": "assets/images/about/right-men.webp"
     },
     "textRightMen": {
       "label": "Alternative text",
