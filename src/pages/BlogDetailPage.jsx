@@ -41,7 +41,7 @@ export default function BlogDetailPage() {
     author: {
       '@type': 'Person',
       name: personalInfo.name,
-      image: 'https://rehanayaz.com/assets/images/favicon.ico',
+      image: 'https://rehanayaz.com/assets/images/header/mens.webp',
     },
     url: `https://rehanayaz.com/blog/${currentPost.slug}`,
   };

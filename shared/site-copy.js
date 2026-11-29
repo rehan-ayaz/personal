@@ -2790,7 +2790,7 @@ export const siteCopy = {
     "mediaAuthorAvatar": {
       "label": "Image or media — author avatar",
       "kind": "media",
-      "value": "/assets/images/favicon.ico"
+      "value": "/assets/images/header/mens.webp"
     },
     "textAuthorAvatar": {
       "label": "Alternative text",
@@ -3457,7 +3457,7 @@ export const siteCopy = {
     "text6": {
       "label": "Visible text",
       "kind": "text",
-      "value": "6"
+      "value": "2"
     },
     "textYearsOfExperience": {
       "label": "Text",

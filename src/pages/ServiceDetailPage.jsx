@@ -23,7 +23,7 @@ export default function ServiceDetailPage() {
   const copy = useSiteSection('ServiceDetailPage');
   const { services, projects, personalInfo } = useSiteContent();
   const { slug } = useParams();
-  const currentService = services.find((s) => s.slug === slug) || services[0];
+  const currentService = services.find((s) => s.slug === slug);
   const [openFaq, setOpenFaq] = useState(0);
 
   if (!currentService) {

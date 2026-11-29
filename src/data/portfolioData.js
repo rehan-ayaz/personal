@@ -6,14 +6,16 @@
 
 export const personalInfo = {
   name: "Rehan Ayaz",
+  brandFirstName: "Rehan",
+  brandLastName: "Ayaz",
   role: "Professional Web Developer & WordPress Specialist",
   tagline: "Engineering high-performance web platforms, custom WordPress systems, and modern digital products that scale.",
   email: "hello@rehanayaz.com",
   secondaryEmail: "contact@rehanayaz.com",
   phone: "+92 326 0735090",
   whatsappUrl: "https://wa.me/923260735090",
-  avatar: "/assets/images/favicon.ico",
-  authorAvatar: "/assets/images/favicon.ico",
+  avatar: "/assets/images/header/mens.webp",
+  authorAvatar: "/assets/images/header/mens.webp",
   location: "Islamabad / Rawalpindi, Pakistan (Available for Worldwide Remote Contracts)",
   bio: `I am Rehan Ayaz, a passionate Professional Web Developer and WordPress Specialist with over 2 years of professional experience building high-performance, conversion-oriented websites, enterprise platforms, and digital products. 
 
@@ -25,8 +27,9 @@ My work bridges engineering precision with intuitive visual aesthetics. Having d
   social: {
     facebook: "https://www.facebook.com/rehan.ayaz.399",
     linkedin: "https://www.linkedin.com/in/rehan-ayaz/",
-    github: "https://github.com/rehanayaz",
-    whatsapp: "https://wa.me/923260735090"
+    github: "https://github.com/rehan-ayaz",
+    whatsapp: "https://wa.me/923260735090",
+    google: "https://share.google/utjvSBhLUilRx9qRa"
   }
 };
 
@@ -539,6 +542,35 @@ With Google replacing First Input Delay (FID) with INP, every click and keyboard
 ### 3. Eliminating Cumulative Layout Shift (CLS)
 - Explicitly declare \`width\` and \`height\` attributes on all \`<img>\` tags and video embeds.
 - Reserve container aspect ratios using the CSS \`aspect-ratio\` property to prevent jarring layout jumps as remote media streams in.`
+  },
+  {
+    id: "building-production-ready-ai-agents-llms",
+    slug: "building-production-ready-ai-agents-llms",
+    title: "Engineering Production-Ready AI Agents and LLM Integrations",
+    category: "AI & Automation",
+    author: "Rehan Ayaz",
+    date: "November 24, 2026",
+    readTime: "9 min read",
+    coverImg: "/assets/images/blog/image-1.png",
+    excerpt: "A practical guide to designing robust tool-calling agents, state management, and real-time streaming architectures using modern LLM APIs.",
+    tags: ["AI Agents", "LLMs", "Automation", "TypeScript", "Vercel AI SDK"],
+    content: `Integrating Large Language Models into mission-critical applications requires moving beyond simple completion prompts to deterministic, resilient, tool-calling agent architectures.
+
+### 1. Robust Tool Calling & Structured Outputs
+To make AI agents reliably interact with databases, external APIs, and business systems, structured output validation (e.g., using Zod schemas with function calling) ensures parameters match expected types before executing side effects.
+
+### 2. State & Conversation Memory Management
+Production agents must maintain context across long-running interactions without exhausting token windows:
+- **Summarization pipelines:** Compress older context turns while retaining active entity memory.
+- **Durable execution:** Persist intermediate execution state so agent workflows can recover from network interruptions or rate limits.
+
+### 3. Latency & Real-Time Streaming UX
+Nothing degrades user experience faster than a 15-second loading spinner. By streaming tokens directly to the client via Server-Sent Events (SSE) and rendering optimistic UI states, users see feedback within milliseconds while heavy background tools execute in parallel.
+
+### Key Production Principles
+1. **Never trust raw model output:** Validate all parameters against strict schemas.
+2. **Implement defensive rate limits and retries:** Protect your infrastructure against cascading provider failures.
+3. **Observability first:** Track token costs, completion latencies, and tool call accuracy across every agent run.`
   }
 ];
 
@@ -606,7 +638,7 @@ export const testimonials = [
     role: "Founder & CEO, NexaTech Solutions",
     country: "United States",
     rating: 5,
-    avatar: "/assets/images/testimonial/client-1.jpg",
+    avatar: "/assets/images/testimonial/client-1.png",
     text: "Working with Rehan was an absolute game changer for our platform. He delivered an enterprise-grade web architecture that slashed our page load times in half and noticeably boosted our inbound demo conversions. His communication, technical prowess, and attention to detail are world-class."
   },
   {
@@ -615,7 +647,7 @@ export const testimonials = [
     role: "Head of Marketing, Lumina Retail Group",
     country: "United Kingdom",
     rating: 5,
-    avatar: "/assets/images/testimonial/client-2.jpg",
+    avatar: "/assets/images/testimonial/client-2.png",
     text: "Rehan engineered our high-volume multi-category eCommerce store with extreme care. The checkout funnel is silky smooth, the mobile speed is incredible, and our customer feedback has been overwhelmingly positive. If you need a reliable developer who truly understands business ROI, Rehan is your guy."
   },
   {
@@ -624,7 +656,7 @@ export const testimonials = [
     role: "Operations Director, Gulf Capital Partners",
     country: "United Arab Emirates",
     rating: 5,
-    avatar: "/assets/images/testimonial/client-3.jpg",
+    avatar: "/assets/images/testimonial/client-3.png",
     text: "Rehan's technical execution on our corporate portal and financial advisory tools exceeded all our expectations. He is prompt, highly professional, and ensures every pixel and security requirement is handled with precision. We will certainly continue working with him for all our digital initiatives."
   },
   {
@@ -633,7 +665,7 @@ export const testimonials = [
     role: "CTO, CloudPulse Technologies",
     country: "Australia",
     rating: 5,
-    avatar: "/assets/images/testimonial/client-4.jpg",
+    avatar: "/assets/images/testimonial/client-4.png",
     text: "As a CTO, I have very high standards for code quality, modular architecture, and responsiveness. Rehan demonstrated exceptional mastery across modern React components, responsive layouts, and clean API integrations. Highly recommended for any serious web development project."
   }
 ];
@@ -648,7 +680,7 @@ export const faqs = [
       },
       {
         q: "How many years of professional experience do you have?",
-        a: "I have over 5 years of hands-on professional web development experience, successfully delivering more than 60 projects for startups, enterprises, and eCommerce brands internationally."
+        a: "I have over 2 years of hands-on professional web development experience, successfully delivering more than 140 projects for startups, enterprises, and eCommerce brands internationally."
       },
       {
         q: "Where are you based and do you work with international clients?",

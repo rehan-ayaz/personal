@@ -56,7 +56,7 @@ export default function Error404({ onOpenTerms, onOpenPrivacy }) {
 
               {/* Action Buttons */}
               <div className="ra-error-actions">
-                <a href={copy.linkundefined} className="ra-btn-primary" data-button-motion>
+                <a href={copy.linkundefined || '/'} className="ra-btn-primary" data-button-motion>
                   <i className="ri-arrow-left-line"></i>
                   <ButtonLabel>{copy.textBackToHomepage}</ButtonLabel>
                 </a>
@@ -70,7 +70,7 @@ export default function Error404({ onOpenTerms, onOpenPrivacy }) {
               <div className="ra-error-quicklinks-box">
                 <p className="ra-error-quicklinks-title">{copy.textOrExplorePopularSections}</p>
                 <div className="ra-error-quicklinks">
-                  <a href={copy.linkundefined} className="ra-quicklink-pill" data-button-motion><ButtonLabel>{copy.textHome}</ButtonLabel></a>
+                  <a href={copy.linkundefined || '/'} className="ra-quicklink-pill" data-button-motion><ButtonLabel>{copy.textHome}</ButtonLabel></a>
                   <a href={copy.linkServices} className="ra-quicklink-pill" data-button-motion><ButtonLabel>{copy.textServices}</ButtonLabel></a>
                   <a href={copy.linkProjects} className="ra-quicklink-pill" data-button-motion><ButtonLabel>{copy.textFeaturedProjects}</ButtonLabel></a>
                   <a href={copy.linkExperience} className="ra-quicklink-pill" data-button-motion><ButtonLabel>{copy.textExperience}</ButtonLabel></a>

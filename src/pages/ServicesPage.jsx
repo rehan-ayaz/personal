@@ -85,7 +85,7 @@ export default function ServicesPage() {
                 <div className="number-ex">
                   <div className="dot"></div>
                   <p className="expre-number-pot counter">
-                    <span className="expre-number-pot min-js count">{copy.text6}</span>{copy.textundefined}
+                    <span className="expre-number-pot min-js count">{copy.text6 || personalInfo.experienceYears?.replace(/\D/g, '') || '2'}</span>{copy.textundefined || '+'}
                   </p>
                 </div>
                 <div className="name-of-exper">
