@@ -61,29 +61,33 @@ export default function ContactCtaSection() {
             </div>
 
             {/* Left Column: Direct Inquiries */}
-            <div className="col-lg-6 col-md-12 col-sm-12">
+            <div className="col-lg-6 col-md-12 col-sm-12 ra-contact-col-left">
               <div className="contact-data">
-                <h2 className="second-heading data-text fade_down">{copy.textIfYouHaveAnyProjectIn}</h2>
-                <p className="contact-desc fade_down">
-                  {copy.multilineHaveAWebDevelopmentProjectWordpress}
-                </p>
-                <a href={`mailto:${personalInfo.email}`} className="mail-contact fade_down">
-                  <div className="image-contact">
-                    <img src={copy.mediaMail} alt={copy.textMail} />
-                  </div>
-                  <p>{personalInfo.email}</p>
-                </a>
-                <a href={personalInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mail-contact data-call fade_down">
-                  <div className="image-contact">
-                    <img src={copy.mediaCall} alt={copy.textCall} />
-                  </div>
-                  <p>{personalInfo.phone}</p>
-                </a>
+                <div className="ra-contact-top-data">
+                  <h2 className="second-heading data-text fade_down">{copy.textIfYouHaveAnyProjectIn}</h2>
+                  <p className="contact-desc fade_down">
+                    {copy.multilineHaveAWebDevelopmentProjectWordpress}
+                  </p>
+                </div>
+                <div className="ra-contact-bottom-data">
+                  <a href={`mailto:${personalInfo.email}`} className="mail-contact fade_down">
+                    <div className="image-contact">
+                      <img src={copy.mediaMail} alt={copy.textMail} />
+                    </div>
+                    <p>{personalInfo.email}</p>
+                  </a>
+                  <a href={personalInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mail-contact data-call fade_down">
+                    <div className="image-contact">
+                      <img src={copy.mediaCall} alt={copy.textCall} />
+                    </div>
+                    <p>{personalInfo.phone}</p>
+                  </a>
+                </div>
               </div>
             </div>
 
             {/* Right Column: Interactive Form */}
-            <div className="col-lg-6 col-md-12 col-sm-12">
+            <div className="col-lg-6 col-md-12 col-sm-12 ra-contact-col-right">
               <div className="relative-box">
                 {submitted ? (
                   <div className="main-contact p-4 text-center">

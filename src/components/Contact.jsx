@@ -150,25 +150,29 @@ export default function Contact(props) {
               <div className="ra-wave-image wave-image">
                 <img src={copy.mediaWavePng} alt="" loading="lazy" decoding="async" />
               </div>
-              <div className="col-lg-6 col-md-12 col-sm-12">
+              <div className="col-lg-6 col-md-12 col-sm-12 ra-contact-col-left">
                 <div className="ra-contact-data contact-data">
-                  <h2 className="ra-second-heading second-heading ra-data-text data-text">{copy.textIfYouHaveAnyProjectIn}</h2>
-                  <p className="ra-contact-desc contact-desc fade_down">{copy.textHaveAProjectInMindA}</p>
-                  <a href={('mailto:' + profile.email)} className="ra-mail-contact mail-contact fade_down">
-                    <div className="ra-image-contact image-contact">
-                      <img src={copy.mediaMail} alt={copy.textMail} loading="lazy" decoding="async" />
-                    </div>
-                    <p>{(profile.email)}</p>
-                  </a>
-                  <a href={('tel:' + profile.phone.replace(/[^+\d]/g, ''))} className="ra-mail-contact mail-contact ra-data-call data-call fade_down">
-                    <div className="ra-image-contact image-contact">
-                      <img src={copy.mediaCall} alt={copy.textCall} loading="lazy" decoding="async" />
-                    </div>
-                    <p>{(profile.phone)}</p>
-                  </a>
+                  <div className="ra-contact-top-data">
+                    <h2 className="ra-second-heading second-heading ra-data-text data-text">{copy.textIfYouHaveAnyProjectIn}</h2>
+                    <p className="ra-contact-desc contact-desc fade_down">{copy.textHaveAProjectInMindA}</p>
+                  </div>
+                  <div className="ra-contact-bottom-data">
+                    <a href={('mailto:' + profile.email)} className="ra-mail-contact mail-contact fade_down">
+                      <div className="ra-image-contact image-contact">
+                        <img src={copy.mediaMail} alt={copy.textMail} loading="lazy" decoding="async" />
+                      </div>
+                      <p>{(profile.email)}</p>
+                    </a>
+                    <a href={('tel:' + profile.phone.replace(/[^+\d]/g, ''))} className="ra-mail-contact mail-contact ra-data-call data-call fade_down">
+                      <div className="ra-image-contact image-contact">
+                        <img src={copy.mediaCall} alt={copy.textCall} loading="lazy" decoding="async" />
+                      </div>
+                      <p>{(profile.phone)}</p>
+                    </a>
+                  </div>
                 </div>
               </div>
-              <div className="col-lg-6 col-md-12 col-sm-12">
+              <div className="col-lg-6 col-md-12 col-sm-12 ra-contact-col-right">
                 <div className="ra-relative-box relative-box">
                   <form className="ra-main-contact main-contact" onSubmit={sendToWhatsApp}>
                     <div className="ra-contact-page contact-page">

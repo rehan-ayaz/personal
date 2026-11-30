@@ -58,22 +58,26 @@ export function AboutContact({ projectType, onProjectTypeChange }) {
             <div className="center-image" aria-hidden="true"><img src={`${assets}/contact/top-center.png`} alt="" loading="lazy" /></div>
             <div className="wave-image" aria-hidden="true"><img src={`${assets}/contact/wave.png`} alt="" loading="lazy" /></div>
 
-            <div className="col-lg-6 col-md-12">
+            <div className="col-lg-6 col-md-12 ra-contact-col-left">
               <div className="contact-data">
-                <h2 className="second-heading data-text fade_down" id="about-contact-heading">{copy.textHaveAProjectInMind}</h2>
-                <p className="contact-desc fade_down">{copy.textTellMeWhatYouDLike}</p>
-                <a href={`mailto:${personalInfo.email}`} className="mail-contact fade_down">
-                  <div className="image-contact"><img src={`${assets}/contact/mail.svg`} alt="" /></div>
-                  <p>{personalInfo.email}</p>
-                </a>
-                <a href={personalInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mail-contact data-call fade_down" aria-label={`WhatsApp ${personalInfo.phone}`}>
-                  <div className="image-contact"><img src={`${assets}/contact/call.svg`} alt="" /></div>
-                  <p>{personalInfo.phone}</p>
-                </a>
+                <div className="ra-contact-top-data">
+                  <h2 className="second-heading data-text fade_down" id="about-contact-heading">{copy.textHaveAProjectInMind}</h2>
+                  <p className="contact-desc fade_down">{copy.textTellMeWhatYouDLike}</p>
+                </div>
+                <div className="ra-contact-bottom-data">
+                  <a href={`mailto:${personalInfo.email}`} className="mail-contact fade_down">
+                    <div className="image-contact"><img src={`${assets}/contact/mail.svg`} alt="" /></div>
+                    <p>{personalInfo.email}</p>
+                  </a>
+                  <a href={personalInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mail-contact data-call fade_down" aria-label={`WhatsApp ${personalInfo.phone}`}>
+                    <div className="image-contact"><img src={`${assets}/contact/call.svg`} alt="" /></div>
+                    <p>{personalInfo.phone}</p>
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div className="col-lg-6 col-md-12">
+            <div className="col-lg-6 col-md-12 ra-contact-col-right">
               <div className="relative-box" id="about-inquiry">
                 <form className="main-contact" data-cms-inquiry onSubmit={prepareInquiry} onChange={() => setDraft(null)} aria-labelledby="about-inquiry-heading">
                   <div className="contact-page">
