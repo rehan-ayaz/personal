@@ -6,9 +6,12 @@
  */
 
 import React, { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
 import InnerPageBanner from './InnerPageBanner';
+import { usePageMetadata } from './PageMetadata.jsx';
+import { siteUrl } from '../data/site-seo.js';
 
 const revealSelector = '.fade_up, .fade_down, .zoom_in, .zoom_out, .fade_right, .fade_left, .flip_left, .flip_right, .flip_up, .flip_down';
 
@@ -27,34 +30,10 @@ export default function InnerPageLayout({
   onOpenPrivacy
 }) {
   const mainRef = useRef(null);
+  const { pathname } = useLocation();
+  const path = canonicalPath || pathname;
 
-  // Update Document Title, Meta Description, and Canonical Link on Route Change
   useEffect(() => {
-    const fullTitle = seoTitle
-      ? `${seoTitle} | Rehan Ayaz`
-      : `${title} | Rehan Ayaz - Professional Web Developer & WordPress Specialist`;
-    document.title = fullTitle;
-
-    const desc = seoDesc || "Rehan Ayaz is a professional full-stack web developer and WordPress specialist creating high-performance, conversion-driven websites and scalable web applications.";
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content = desc;
-
-    // Canonical URL
-    const fullCanonical = `https://rehanayaz.com${canonicalPath || window.location.pathname}`;
-    let canonicalTag = document.querySelector('link[rel="canonical"]');
-    if (!canonicalTag) {
-      canonicalTag = document.createElement('link');
-      canonicalTag.rel = 'canonical';
-      document.head.appendChild(canonicalTag);
-    }
-    canonicalTag.href = fullCanonical;
-
-    // Scroll to Top on Mount
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [title, seoTitle, seoDesc, canonicalPath]);
 
@@ -88,7 +67,7 @@ export default function InnerPageLayout({
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://rehanayaz.com/"
+      "item": siteUrl()
     }
   ];
 
@@ -97,20 +76,20 @@ export default function InnerPageLayout({
       "@type": "ListItem",
       "position": 2,
       "name": parentTitle,
-      "item": `https://rehanayaz.com${parentLink}`
+      "item": siteUrl(parentLink)
     });
     breadcrumbList.push({
       "@type": "ListItem",
       "position": 3,
       "name": breadcrumb || title,
-      "item": `https://rehanayaz.com${canonicalPath || window.location.pathname}`
+      "item": siteUrl(path)
     });
   } else {
     breadcrumbList.push({
       "@type": "ListItem",
       "position": 2,
       "name": breadcrumb || title,
-      "item": `https://rehanayaz.com${canonicalPath || window.location.pathname}`
+      "item": siteUrl(path)
     });
   }
 
@@ -120,19 +99,20 @@ export default function InnerPageLayout({
     "itemListElement": breadcrumbList
   };
 
+  usePageMetadata({
+    title: seoTitle
+      ? `${seoTitle.replace(/ \| Rehan Ayaz$/, '')} | Rehan Ayaz`
+      : `${title} | Rehan Ayaz - Professional Web Developer & WordPress Specialist`,
+    description: seoDesc || 'Rehan Ayaz is a professional full-stack web developer and WordPress specialist creating high-performance, conversion-driven websites and scalable web applications.',
+    path,
+    type: schema?.['@type'] === 'BlogPosting' ? 'article' : 'website',
+    image: schema?.image,
+    imageAlt: schema?.headline || schema?.name,
+    schema: schema ? [breadcrumbSchema, schema] : [breadcrumbSchema],
+  });
+
   return (
     <div className="ra-inner-page-wrapper inner-page-wrapper">
-      {/* Dynamic SEO JSON-LD Breadcrumb Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      {schema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
-      )}
 
       {/* Header and Slide-out Navigation */}
       <Header />

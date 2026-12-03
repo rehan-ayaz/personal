@@ -12,8 +12,10 @@
 
 import React, { useState } from 'react';
 import ButtonLabel from "../components/ButtonLabel";
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
+import Error404 from '../components/Error404.jsx';
+import { siteUrl } from '../data/site-seo.js';
 import MarqueeRibbon from '../components/MarqueeRibbon';
 import ContactCtaSection from '../components/ContactCtaSection';
 
@@ -27,7 +29,7 @@ export default function ServiceDetailPage() {
   const [openFaq, setOpenFaq] = useState(0);
 
   if (!currentService) {
-    return <Navigate to={copy.linkServices} replace />;
+    return <Error404 />;
   }
 
   const relatedProjectList = projects.filter(
@@ -44,10 +46,10 @@ export default function ServiceDetailPage() {
     provider: {
       '@type': 'Person',
       name: personalInfo.name,
-      url: 'https://rehanayaz.com/',
+      url: siteUrl('/'),
     },
     serviceType: currentService.category,
-    url: `https://rehanayaz.com/services/${currentService.slug}`,
+    url: siteUrl(`/services/${currentService.slug}`),
   };
 
   const content = currentService.detail;
@@ -60,8 +62,8 @@ export default function ServiceDetailPage() {
       title={currentService.shortTitle || currentService.title}
       parentLink={copy.linkServices}
       parentTitle={copy.textServices}
-      seoTitle={`${currentService.title} - Professional Engineering | Rehan Ayaz`}
-      seoDesc={content.introduction}
+      seoTitle={`${currentService.title} | Rehan Ayaz`}
+      seoDesc={currentService.shortDesc || content.introduction}
       canonicalPath={`/services/${currentService.slug}`}
       schema={serviceSchema}
     >

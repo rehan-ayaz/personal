@@ -232,9 +232,9 @@ export default function TermsModal({ isOpen, onClose }) {
 
               {/* Refund Policy Callout */}
               <div className="ra-terms-refund-card">
-                <h5>
+                <h4 className="ra-terms-refund-heading">
                   <i className="ri-alert-line" />{copy.textRefundPolicy}
-                </h5>
+                </h4>
                 <p>
                   {copy.multilineDueToTheCustomNatureOf}
                 </p>

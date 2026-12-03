@@ -9,6 +9,7 @@
 
 import React from 'react';
 import InnerPageLayout from '../components/InnerPageLayout';
+import { siteUrl } from '../data/site-seo.js';
 import ContactCtaSection from '../components/ContactCtaSection';
 import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
@@ -19,13 +20,13 @@ export default function ContactPage() {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     name: 'Contact Rehan Ayaz - Full-Stack Developer & WordPress Specialist',
-    url: 'https://rehanayaz.com/contact',
+    url: siteUrl('/contact'),
     mainEntity: {
       '@type': 'Person',
       name: personalInfo.name,
       email: personalInfo.email,
       telephone: personalInfo.phone,
-      url: 'https://rehanayaz.com/',
+      url: siteUrl('/'),
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Islamabad',

@@ -2,15 +2,15 @@
  * @file App.jsx
  * @description Master application container and multi-page routing architecture.
  * Integrates React Router DOM v7 for seamless client-side navigation between Homepage,
- * dedicated inner pages (About, Services, Projects, Blog, Resume, Pricing, Testimonials, FAQ, Contact),
- * Admin CMS (/admin, /dashboard), and custom 404 handling.
+ * dedicated inner pages (About, Services, Projects, Blog, Pricing, Contact),
+ * and custom 404 handling.
  * 
  * HOMEPAGE INTEGRITY GUARANTEE:
  * The homepage remains 100% identical in structure, GSAP ScrollSmoother pinning, Three.js,
  * animations, and visual styling.
  */
 
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
 // Core Homepage Components (Strictly Unchanged)
@@ -34,6 +34,8 @@ import ProjectModal from './components/ProjectModal';
 import TermsModal from './components/TermsModal';
 import PrivacyModal from './components/PrivacyModal';
 import Error404 from './components/Error404';
+import { usePageMetadata } from './components/PageMetadata.jsx';
+import { homeSchema } from './data/site-seo.js';
 
 // Inner Page Components (Bran Star Layout-2 Native Design)
 import AboutPage from './pages/AboutPage';
@@ -47,8 +49,6 @@ import PricingPage from './pages/PricingPage';
 import ContactPage from './pages/ContactPage';
 import './components/stats-layout.css';
 import { useSiteSection } from './data/SiteContent.jsx';
-
-const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 let homeScriptPromise;
 
@@ -83,18 +83,15 @@ function HomePage({ isTermsOpen, setIsTermsOpen, isPrivacyOpen, setIsPrivacyOpen
   const [isLoaded, setIsLoaded] = useState(false);
   const search = useSiteSection('HomeSearch');
 
-  useEffect(() => {
-    document.title = search.title;
-    const update = (selector, value) => document.querySelector(selector)?.setAttribute('content', value);
-    update('meta[name="description"]', search.description);
-    for (const [name, value] of Object.entries({
-      title: search.title, description: search.description, image: search.socialImage, 'image:alt': search.socialImageAlt,
-    })) {
-      update('meta[property="og:' + name + '"]', value);
-      update('meta[name="twitter:' + name + '"]', value);
-    }
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://rehanayaz.com/');
-  }, [search]);
+  const profile = useSiteSection('personalInfo');
+  usePageMetadata({
+    title: search.title,
+    description: search.description,
+    path: '/',
+    image: search.socialImage,
+    imageAlt: search.socialImageAlt,
+    schema: [homeSchema(search.title, profile)],
+  });
 
   useEffect(() => {
     let active = true;
@@ -204,7 +201,7 @@ function InnerLegalDialogs({ isTermsOpen, isPrivacyOpen, onCloseTerms, onClosePr
 /**
  * Main Application Router Container
  */
-export default function App() {
+export function AppRoutes() {
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
 
@@ -237,10 +234,8 @@ export default function App() {
   }, []);
 
   return (
-    <BrowserRouter>
+    <>
       <Routes>
-        <Route path="/admin/*" element={<Suspense fallback={<div role="status">Loading admin workspace…</div>}><AdminApp /></Suspense>} />
-        <Route path="/dashboard/*" element={<Suspense fallback={<div role="status">Loading admin workspace…</div>}><AdminApp /></Suspense>} />
         {/* Protected Homepage Route */}
         <Route
           path="/"
@@ -357,6 +352,11 @@ export default function App() {
       </Routes>
       <InnerLegalDialogs isTermsOpen={isTermsOpen} isPrivacyOpen={isPrivacyOpen}
         onCloseTerms={() => setIsTermsOpen(false)} onClosePrivacy={() => setIsPrivacyOpen(false)} />
-    </BrowserRouter>
+    </>
   );
+}
+
+
+export default function App() {
+  return <BrowserRouter><AppRoutes /></BrowserRouter>;
 }

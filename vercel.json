@@ -1,0 +1,97 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projects/food-delivery",
+      "destination": "/projects/food-delivery-app-4u",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/food-delivery",
+      "destination": "/projects/food-delivery-app-4u",
+      "permanent": true
+    },
+    {
+      "source": "/projects/erp-system",
+      "destination": "/projects/erp-system-4u",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/erp-system",
+      "destination": "/projects/erp-system-4u",
+      "permanent": true
+    },
+    {
+      "source": "/projects/it-pro",
+      "destination": "/projects/it-pro-services",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/it-pro",
+      "destination": "/projects/it-pro-services",
+      "permanent": true
+    },
+    {
+      "source": "/projects/legacy-building",
+      "destination": "/projects/legacy-building-group",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/legacy-building",
+      "destination": "/projects/legacy-building-group",
+      "permanent": true
+    },
+    {
+      "source": "/projects/codenest",
+      "destination": "/projects/codenest-online",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/codenest",
+      "destination": "/projects/codenest-online",
+      "permanent": true
+    },
+    {
+      "source": "/projects/mycustomcode",
+      "destination": "/projects/codenest-online",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/mycustomcode",
+      "destination": "/projects/codenest-online",
+      "permanent": true
+    },
+    {
+      "source": "/projects/shabelle",
+      "destination": "/projects/shabelle-capital",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/shabelle",
+      "destination": "/projects/shabelle-capital",
+      "permanent": true
+    },
+    {
+      "source": "/projects/shabelle-bank",
+      "destination": "/projects/shabelle-capital",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/shabelle-bank",
+      "destination": "/projects/shabelle-capital",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/:slug",
+      "destination": "/projects/:slug",
+      "permanent": true
+    }
+  ]
+}

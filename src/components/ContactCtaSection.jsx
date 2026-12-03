@@ -1,5 +1,5 @@
+import ContactSelect from './ContactSelect.jsx';
 import React, { useState } from 'react';
-import { sendWebsiteInquiry } from '../data/site-api.js';
 import ButtonLabel from "./ButtonLabel";
 import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
@@ -21,25 +21,15 @@ export default function ContactCtaSection() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [failure, setFailure] = useState('');
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault();
-    setFailure('');
     setLoading(true);
-    try {
-      await sendWebsiteInquiry({
-        name: formData.username, email: formData.email, message: formData.message,
-        project: copy.projectOptions.find(item => item.value === formData.project_type)?.label,
-        budget: copy.budgetOptions.find(item => item.value === formData.budget)?.label,
-      });
+    setTimeout(() => {
+      setLoading(false);
       setSubmitted(true);
       setFormData({ username: '', email: '', project_type: '', budget: '', message: '' });
-    } catch (error) {
-      setFailure(error.message);
-    } finally {
-      setLoading(false);
-    }
+    }, 600);
   }
 
   return (
@@ -112,82 +102,50 @@ export default function ContactCtaSection() {
                     <div className="contact-page">
                       <div className="title-contact-page">
                         <h3>{copy.textSendUsAMessage}</h3>
-                        <span>{copy.textGiveUsAChanceToServe}</span>
+                        <p>{copy.textGiveUsAChanceToServe}</p>
                       </div>
-                      <div className="input-form-first">
-                        <input
-                          type="text"
-                          name="username"
-                          autoComplete="name"
-                          className="input-fields"
-                          placeholder={copy.textEnterName}
-                          required
-                          value={formData.username}
-                          onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                        />
-                        <input
-                          type="email"
-                          name="email"
-                          autoComplete="email"
-                          className="input-fields"
-                          placeholder={copy.textEnterEmailAddress}
-                          required
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        />
-                        <div className="interes-contact">
-                          <label htmlFor="cta_project_type">{copy.textIMInterestedIn}</label>
-                          <div className="selcted-area">
-                            <select
-                              name="project_type"
-                              className="selected"
-                              id="cta_project_type"
-                              required
-                              value={formData.project_type}
-                              onChange={(e) => setFormData({ ...formData, project_type: e.target.value })}
-                            >
-                              <option value="" disabled>{copy.textSelectYourInterestedProject}</option>
-                              {copy.projectOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-                            </select>
-                            <img src={copy.mediaArrowDown} alt={copy.textArrowDown} />
+                      <div className="ra-contact-form-grid contact-form-grid">
+                        <div className="ra-contact-field-half contact-field-half">
+                          <input type="text" name="username" autoComplete="name"
+                            className="ra-input-fiels input-fiels" placeholder={copy.textEnterName}
+                            aria-label={copy.textEnterName} required value={formData.username}
+                            onChange={event => setFormData({ ...formData, username: event.target.value })} />
+                        </div>
+                        <div className="ra-contact-field-half contact-field-half">
+                          <input type="email" name="email" autoComplete="email"
+                            className="ra-input-fiels input-fiels" placeholder={copy.textEnterEmailAddress}
+                            aria-label={copy.textEnterEmailAddress} required value={formData.email}
+                            onChange={event => setFormData({ ...formData, email: event.target.value })} />
+                        </div>
+                        <div className="ra-contact-field-half contact-field-half">
+                          <div className="ra-interes-contact interes-contact">
+                            <label htmlFor="cta_project_type">{copy.textIMInterestedIn}</label>
+                            <ContactSelect name="project_type" id="cta_project_type" required
+                              placeholder={copy.textSelectYourInterestedProject} options={copy.projectOptions}
+                              value={formData.project_type} onChange={value => setFormData({ ...formData, project_type: value })} />
                           </div>
                         </div>
-                        <div className="interes-contact">
-                          <label htmlFor="cta_budget">{copy.textMyBudgetIs}</label>
-                          <div className="selcted-area">
-                            <select
-                              name="budget"
-                              className="selected"
-                              id="cta_budget"
-                              required
-                              value={formData.budget}
-                              onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                            >
-                              <option value="" disabled>{copy.textSelectYourProjectBudget}</option>
-                              {copy.budgetOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-                            </select>
-                            <img src={copy.mediaArrowDown} alt={copy.textArrowDown} />
+                        <div className="ra-contact-field-half contact-field-half">
+                          <div className="ra-interes-contact interes-contact">
+                            <label htmlFor="cta_budget">{copy.textMyBudgetIs}</label>
+                            <ContactSelect name="budget" id="cta_budget" required
+                              placeholder={copy.textSelectYourProjectBudget} options={copy.budgetOptions}
+                              value={formData.budget} onChange={value => setFormData({ ...formData, budget: value })} />
                           </div>
                         </div>
-                        <div className="interes-contact">
-                          <label htmlFor="cta_textarea">{copy.textYourRequest}</label>
-                          <div className="selcted-area">
-                            <textarea
-                              rows="4"
-                              cols="50"
-                              placeholder={copy.textWriteHere}
-                              className="custom-textarea border-0"
-                              id="cta_textarea"
-                              spellCheck="false"
-                              required
-                              value={formData.message}
-                              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            ></textarea>
+                        <div className="ra-contact-field-full contact-field-full">
+                          <div className="ra-interes-contact interes-contact">
+                            <label htmlFor="cta_textarea">{copy.textYourRequest}</label>
+                            <div className="ra-selcted-area selcted-area">
+                              <textarea rows="4" cols="50" placeholder={copy.textWriteHere}
+                                className="ra-custom-textarea custom-textarea border-0" id="cta_textarea"
+                                name="message" spellCheck="false" required value={formData.message}
+                                onChange={event => setFormData({ ...formData, message: event.target.value })} />
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                    {failure && <p className="text-danger" role="alert">{failure}</p>}
                     <button type="submit" className="btn-mark" data-button-motion disabled={loading}>
                       <ButtonLabel>{loading ? 'Submitting...' : 'Submit'}</ButtonLabel>
                     </button>

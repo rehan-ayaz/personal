@@ -12,6 +12,7 @@ import React, { useState } from 'react';
 import ButtonLabel from "../components/ButtonLabel";
 import { Link } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
+import { siteUrl } from '../data/site-seo.js';
 import ContactCtaSection from '../components/ContactCtaSection';
 import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
@@ -36,8 +37,8 @@ export default function ProjectsPage() {
       position: idx + 1,
       name: proj.title,
       description: proj.desc,
-      url: `https://rehanayaz.com/projects/${proj.slug}`,
-      image: `https://rehanayaz.com${proj.desktopImg}`,
+      url: siteUrl(`/projects/${proj.slug}`),
+      image: siteUrl(proj.desktopImg),
       author: {
         '@type': 'Person',
         name: personalInfo.name,

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ContactSelect from '../../components/ContactSelect.jsx';
 import ButtonLabel from "../../components/ButtonLabel";
 import { useSiteSection, useSiteContent } from '../../data/SiteContent.jsx';
 
@@ -6,17 +7,15 @@ const assets = '/assets/images';
 
 
 
-function InquirySelect({ name, label, placeholder, options, selectionProps }) {
+function InquirySelect({ name, label, placeholder, options, value, onChange }) {
   const id = `about-inquiry-${name}`;
   return (
-    <div className="interes-contact">
-      <label htmlFor={id}>{label}</label>
-      <div className="selcted-area">
-        <select className="selected" id={id} name={name} {...selectionProps} required>
-          <option value="" disabled>{placeholder}</option>
-          {options.map((option) => <option key={option}>{option}</option>)}
-        </select>
-        <img src={`${assets}/contact/arrow-down.svg`} alt="" />
+    <div className="ra-contact-field-half contact-field-half">
+      <div className="ra-interes-contact interes-contact">
+        <label htmlFor={id}>{label}</label>
+        <ContactSelect id={id} name={name} placeholder={placeholder} required
+          options={options.map(option => ({ value: option, label: option }))}
+          value={value} onChange={onChange} />
       </div>
     </div>
   );
@@ -30,6 +29,7 @@ export function AboutContact({ projectType, onProjectTypeChange }) {
   const budgets = copy.listBudgets;
   const inquiryTypes = [...projectTypes, ...packageTypes];
   const [draft, setDraft] = useState(null);
+  const [budget, setBudget] = useState('');
 
   function prepareInquiry(event) {
     event.preventDefault();
@@ -83,17 +83,23 @@ export function AboutContact({ projectType, onProjectTypeChange }) {
                   <div className="contact-page">
                     <div className="title-contact-page">
                       <h3 id="about-inquiry-heading">{copy.textTellMeAboutYourProject}</h3>
-                      <span>{copy.textFillInYourDetailsToPrepare}</span>
+                      <p>{copy.textFillInYourDetailsToPrepare}</p>
                     </div>
-                    <div className="input-form-first">
-                      <input className="input-fields" type="text" name="name" autoComplete="name" placeholder={copy.textYourName} aria-label={copy.textYourName} maxLength="100" required />
-                      <input className="input-fields" type="email" name="email" autoComplete="email" placeholder={copy.textYourEmailAddress} aria-label={copy.textYourEmailAddress} maxLength="254" required />
-                      <InquirySelect name="project" label={copy.textProjectType} placeholder={copy.textSelectAProjectType} options={inquiryTypes} selectionProps={{ value: projectType, onChange: (event) => onProjectTypeChange(event.target.value) }} />
-                      <InquirySelect name="budget" label={copy.textBudgetInUsd} placeholder={copy.textSelectABudget} options={budgets} selectionProps={{ defaultValue: '' }} />
-                      <div className="interes-contact">
-                        <label htmlFor="about-inquiry-message">{copy.textProjectDetails}</label>
-                        <div className="selcted-area">
-                          <textarea className="custom-textarea border-0" id="about-inquiry-message" name="message" rows="4" maxLength="2000" placeholder={copy.textTellMeWhatYouNeed} required />
+                    <div className="ra-contact-form-grid contact-form-grid">
+                      <div className="ra-contact-field-half contact-field-half">
+                        <input className="ra-input-fiels input-fiels" type="text" name="name" autoComplete="name" placeholder={copy.textYourName} aria-label={copy.textYourName} maxLength="100" required />
+                      </div>
+                      <div className="ra-contact-field-half contact-field-half">
+                        <input className="ra-input-fiels input-fiels" type="email" name="email" autoComplete="email" placeholder={copy.textYourEmailAddress} aria-label={copy.textYourEmailAddress} maxLength="254" required />
+                      </div>
+                      <InquirySelect name="project" label={copy.textProjectType} placeholder={copy.textSelectAProjectType} options={inquiryTypes} value={projectType} onChange={value => { onProjectTypeChange(value); setDraft(null); }} />
+                      <InquirySelect name="budget" label={copy.textBudgetInUsd} placeholder={copy.textSelectABudget} options={budgets} value={budget} onChange={value => { setBudget(value); setDraft(null); }} />
+                      <div className="ra-contact-field-full contact-field-full">
+                        <div className="ra-interes-contact interes-contact">
+                          <label htmlFor="about-inquiry-message">{copy.textProjectDetails}</label>
+                          <div className="selcted-area">
+                            <textarea className="ra-custom-textarea custom-textarea border-0" id="about-inquiry-message" name="message" rows="4" maxLength="2000" placeholder={copy.textTellMeWhatYouNeed} required />
+                          </div>
                         </div>
                       </div>
                     </div>

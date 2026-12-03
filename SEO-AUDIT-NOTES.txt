@@ -1,0 +1,228 @@
+SEO AUDIT NOTES - REHAN AYAZ
+Recorded: December 3, 2026 (Asia/Karachi)
+Active site: https://personal-teal-eta.vercel.app/
+Semrush project: 32222654; folder: 14501778
+Status: Baseline audit recorded before new site fixes. No deployment or hosting/domain changes made.
+
+1. MAIN FINDINGS
+
+The December 2 Semrush score is based on only one actual HTML content page.
+Its five crawled URLs also include robots.txt, a sitemap on the future domain,
+llms.txt, and the unsupported www variant of the Vercel hostname.
+The score therefore does not describe all 25 public content routes.
+
+The December 3 independent live crawl found the homepage returning HTTP 200
+and all other 24 expected public routes returning HTTP 404 on direct request.
+The homepage initial HTML contains an empty React root and no H1. Its canonical,
+Open Graph URLs, JSON-LD identity URLs, robots sitemap directive, and sitemap
+entries prematurely use rehanayaz.com. The user's intended current primary
+domain remains personal-teal-eta.vercel.app.
+
+2. SEMRUSH SNAPSHOT
+
+Latest crawl shown: Wednesday, December 2, 2026.
+Site Health: 86%. AI Search Health: 89%.
+1 error instance; 6 warning instances across 5 warning checks; 2 notices.
+5 crawled URLs: 1 with issues, 1 broken, 1 redirected, 2 healthy.
+The Issues tab's All 8 means eight issue types, not eight affected URLs.
+
+All five recorded URLs:
+- https://personal-teal-eta.vercel.app/ : 200, six issue instances.
+- https://personal-teal-eta.vercel.app/llms.txt : 404, broken.
+- https://personal-teal-eta.vercel.app/robots.txt : 200, healthy in Semrush.
+- https://rehanayaz.com/sitemap.xml : 200, healthy in Semrush, wrong domain for this audit.
+- https://www.personal-teal-eta.vercel.app/ : 307 in the historical Semrush crawl,
+  with certificate/SNI findings. A current strict TLS request fails before HTTP.
+
+3. ALL SEMRUSH ISSUES AND EXACT TARGETS
+
+E1 - Incorrect certificate name (1).
+Target: https://www.personal-teal-eta.vercel.app/
+Semrush recorded the certificate name no-sni.vercel-infra.com.
+The current strict TLS check reports ERR_TLS_CERT_ALTNAME_INVALID: the returned
+certificate covers *.vercel.app, not www.personal-teal-eta.vercel.app.
+Classification: genuine TLS failure on an unintended nested www hostname,
+introduced into the crawl by including subdomains. Not an active-host TLS failure.
+Action: keep the valid non-www Vercel domain primary. Limit the audit scope to
+the intended host. If www is deliberately required, Vercel must provision a
+valid certificate/domain mapping before an HTTPS redirect can work.
+
+W1 - Unminified JavaScript/CSS (2).
+Affected page: https://personal-teal-eta.vercel.app/
+Exact resources:
+https://personal-teal-eta.vercel.app/assets/css/slick.css
+https://personal-teal-eta.vercel.app/assets/js/button-motion.js
+Classification: genuine public-asset build gap. Both files contain readable,
+unminified source. Vite's application bundle minification does not automatically
+transform files copied from public/. Existing app bundles are already minified.
+Action: minify production copies while preserving CSS cascade and JS behavior.
+
+W2 - Missing H1 (1).
+Target: https://personal-teal-eta.vercel.app/
+Classification: genuine initial-HTML rendering gap; the H1 exists after React runs.
+Action: serve the existing H1 and content in initial HTML, preserving the design.
+
+W3 - Low word count (1).
+Target: https://personal-teal-eta.vercel.app/
+Semrush counted 6 words with JavaScript rendering disabled.
+Classification: same rendering gap, not evidence that visible marketing copy
+needs padding. Serve existing content in initial HTML.
+
+W4 - Low text-to-HTML ratio (1).
+Target: https://personal-teal-eta.vercel.app/
+Semrush displayed ratio 0.01.
+Classification: predominantly the empty initial React HTML; remeasure after
+prerendering. Do not remove design markup or add filler to chase this metric.
+
+W5 - Unsupported SNI (1).
+Target: www.personal-teal-eta.vercel.app, associated with the certificate URL above.
+Classification: unintended nested-host/edge handling issue. The active host
+successfully negotiates TLS 1.3 with SNI and a valid *.vercel.app certificate.
+The historical www finding is not proof that the active host lacks SNI support.
+
+N1 - llms.txt not found.
+Target: https://personal-teal-eta.vercel.app/llms.txt (live HTTP 404).
+Classification: genuine missing optional discovery file, not a prerequisite
+for ordinary search indexing. Add a concise file using verified existing pages.
+
+N2 - Only one incoming internal link.
+Target: https://personal-teal-eta.vercel.app/
+Semrush found 1 incoming link, 0 outgoing internal links, 0 external links,
+and Internal Link Rank 0. The empty initial HTML and tiny crawl explain the
+incomplete graph. Recheck after initial HTML and route delivery are corrected.
+
+4. CRAWL SETTINGS INSPECTED
+
+Scope: personal-teal-eta.vercel.app.
+Subdomains included: yes.
+Pages to crawl: website.
+Page limit: 100; used 5.
+User agent: SiteAuditBot (Mobile).
+JavaScript rendering: disabled.
+Crawl delay: minimum.
+Google Analytics: not connected.
+Parameters to ignore: 0.
+Bypass rules: no.
+Crawl with credentials: no.
+Web Bot Auth signature: no.
+Schedule: once.
+Allow/disallow and excluded-check subpanels were not fully inspected.
+No audit settings were changed. No fresh campaign was started.
+
+5. INDEPENDENT LIVE CHECKS
+
+- HTTPS homepage: 200; initial HTML 6,798 characters; empty React root; no H1.
+- Active certificate: valid *.vercel.app, Google Trust Services WR1,
+  valid October 31, 2026 to January 29, 2027; TLS 1.3.
+- HTTP homepage: 308 to the same hostname over HTTPS.
+- HSTS: max-age=63072000; includeSubDomains; preload.
+- robots.txt: 200 text/plain; sitemap directive points to rehanayaz.com.
+- sitemap.xml: 200 application/xml; entries point to rehanayaz.com.
+- llms.txt: 404.
+- /index.html: 200; normalization is currently client-side.
+- /portfolio and /portfolio/ar-gadgets?source=seo-audit: 404.
+- /about/ and /about.html: 404.
+- Arbitrary missing page, missing blog slug and missing asset: 404.
+- /admin and /dashboard: 404 on current deployment.
+- The live homepage resource check inspected 29 unique local resources.
+
+All expected public routes, with current direct-request live status:
+200 /
+404 /about
+404 /services
+404 /projects
+404 /blog
+404 /pricing
+404 /contact
+404 /services/web-development
+404 /services/ai-automation
+404 /services/saas-development
+404 /services/mobile-apps
+404 /projects/food-delivery-app-4u
+404 /projects/erp-system-4u
+404 /projects/ar-gadgets
+404 /projects/it-pro-services
+404 /projects/hassan-tech
+404 /projects/anwan-llc
+404 /projects/sa-market
+404 /projects/legacy-building-group
+404 /projects/codenest-online
+404 /projects/shabelle-capital
+404 /blog/scalable-web-architectures-nextjs-react
+404 /blog/modern-headless-cms-wordpress-supabase
+404 /blog/full-stack-performance-optimization-core-web-vitals
+404 /blog/building-production-ready-ai-agents-llms
+
+6. CURRENT LOCAL PROJECT VERIFICATION
+
+The working tree already contained SEO changes from the earlier conversation.
+These are not deployed and were not newly authored during this baseline audit.
+
+- npm run build: PASS. 25 public routes plus the error page prerendered.
+- Generated HTML crawl: PASS. Every public page has one H1, a unique title,
+  a description, canonical and Open Graph URL aligned to the active Vercel host,
+  index/follow metadata, and structured data.
+- Existing text counted in generated output: homepage 3,086 words; smallest
+  page 198 words by the local checker. Semrush's counting method may differ;
+  not every content warning can be promised to disappear without a new crawl.
+- 223 referenced local assets: no missing files.
+- 29 local internal link targets: no unresolved targets.
+- Local Node server HTTP check: all 25 clean routes return 200 with an H1;
+  generic 404, missing asset, sitemap content type, admin noindex header, and
+  legacy portfolio redirect checks passed.
+- These Node-server checks do not prove Vercel edge behavior. Vercel route,
+  redirect, noindex header and error-page behavior still need deployment review.
+- Public slick.css and button-motion.js still need production minification.
+- Source copies of robots.txt and sitemap.xml still name the future domain;
+  the current build plugin rewrites generated production copies correctly.
+- Unknown detail slugs use a client fallback and require a soft-404 review.
+- Desktop/mobile visual regression remains pending. Build/markup checks are
+  not a substitute for browser comparison.
+- No claim is made that previous admin test failures have been fixed.
+
+7. IMPLEMENTATION ORDER AFTER THIS REPORT
+
+1. Preserve the existing design, copy, CSS appearance, imagery and primary host.
+2. Review and retain the existing initial-HTML and route-metadata fixes.
+3. Minify the two exact public resources during production build.
+4. Align source and generated SEO discovery files with the current Vercel host;
+   generate llms.txt from existing verified page content.
+5. Verify Vercel clean routes, redirects, private noindex and unknown-page status.
+6. Run build, route/asset/metadata crawl, and desktop/mobile visual comparison.
+7. Prepare a reviewable change report. Do not deploy or change hosting/domain
+   settings without the required user authorization.
+8. After an authorized deployment, verify the live routes and rerun Semrush.
+   Use the intended host scope; record any audit configuration adjustment
+   separately from actual site fixes. Compare the new crawl against this baseline.
+
+8. REMAINING EXTERNAL BLOCKERS AND EVIDENCE LIMITS
+
+- Live SEO/route fixes require an authorized Vercel deployment. None was made.
+- The www nested hostname still fails TLS validation. Code cannot repair a
+  certificate mismatch before the TLS handshake. No hosting settings changed.
+- Fresh Semrush results are unavailable: no rerun was completed. Browser control
+  ended because the automation could not verify the current browser URL reliably;
+  mouse/browser interaction has stopped.
+- The referenced original PDF (turn0file0) was not available as a readable local
+  attachment in this chat. Its supplied summary was reconciled with the actual
+  signed-in December 2 dashboard, issue details and five crawl records. Direct
+  inspection of that original PDF is not claimed.
+- No Lighthouse/Core Web Vitals or full accessibility audit was completed.
+- This report does not claim a 100% Semrush score or that live fixes are complete.
+
+9. EVIDENCE LOCATIONS
+
+Semrush overview:
+https://www.semrush.com/siteaudit/campaign/32222654/review/overview/
+Semrush issues:
+https://www.semrush.com/siteaudit/campaign/32222654/review/issues
+Certificate detail: /siteaudit/campaign/32222654/review/issue/detail/29
+Unminified detail: /siteaudit/campaign/32222654/review/issue/detail/135
+Homepage record: /siteaudit/campaign/32222654/review/page/6b10501be9c491f9f467c195
+Crawl records: /siteaudit/campaign/32222654/review/pagereport
+
+Machine-readable live evidence:
+D:\React\rehanayaz\scratch\seo-audit-2026-12-03\live-audit.json
+Local verification helpers:
+D:\React\rehanayaz\scratch\seo-crawl-check.py
+D:\React\rehanayaz\scratch\seo-http-check.mjs

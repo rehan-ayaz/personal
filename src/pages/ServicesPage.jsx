@@ -14,6 +14,7 @@ import React from 'react';
 import ButtonLabel from "../components/ButtonLabel";
 import { Link } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
+import { siteUrl } from '../data/site-seo.js';
 import MarqueeRibbon from '../components/MarqueeRibbon';
 import Pricing from '../components/Pricing';
 import ContactCtaSection from '../components/ContactCtaSection';
@@ -33,7 +34,7 @@ export default function ServicesPage() {
       position: idx + 1,
       name: s.title,
       description: s.shortDesc,
-      url: `https://rehanayaz.com/services/${s.slug}`,
+      url: siteUrl(`/services/${s.slug}`),
     })),
   };
 

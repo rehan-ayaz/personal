@@ -1,5 +1,0 @@
-[functions.search-console]
-# The Google callback has no Supabase token. All other requests validate the
-# Supabase user and the existing portfolio_admin claim within the function.
-verify_jwt = false
-entrypoint = './functions/search-console/index.js'

@@ -15,6 +15,8 @@ import React from 'react';
 import ButtonLabel from "../components/ButtonLabel";
 import { useParams, Link, Navigate } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
+import Error404 from '../components/Error404.jsx';
+import { siteUrl } from '../data/site-seo.js';
 import MarqueeRibbon from '../components/MarqueeRibbon';
 import ContactCtaSection from '../components/ContactCtaSection';
 import ProjectHighlights from '../components/ProjectHighlights';
@@ -32,7 +34,7 @@ export default function ProjectDetailPage() {
   const currentProject = projects[projectIndex];
 
   if (!currentProject) {
-    return <Navigate to={copy.linkProjects} replace />;
+    return <Error404 />;
   }
   if (slug === currentProject.legacySlug) {
     return <Navigate to={`/projects/${currentProject.slug}`} replace />;
@@ -51,12 +53,12 @@ export default function ProjectDetailPage() {
     '@type': 'CreativeWork',
     name: currentProject.title,
     description: currentProject.desc,
-    image: `https://rehanayaz.com${currentProject.desktopImg}`,
+    image: siteUrl(currentProject.desktopImg),
     author: {
       '@type': 'Person',
       name: personalInfo.name,
     },
-    url: `https://rehanayaz.com/projects/${currentProject.slug}`,
+    url: siteUrl(`/projects/${currentProject.slug}`),
   };
 
   const projectDetails = [

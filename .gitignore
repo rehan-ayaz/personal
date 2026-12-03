@@ -29,7 +29,6 @@ Thumbs.db
 .idea/
 vireo-local/
 
-# Private admin data and migration backups
-server/data/
+# Local backups
 backup-*.tar
 backup-*.zip

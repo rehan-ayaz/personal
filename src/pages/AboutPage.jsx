@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import InnerPageLayout from '../components/InnerPageLayout';
+import { siteUrl } from '../data/site-seo.js';
 import MarqueeRibbon from '../components/MarqueeRibbon';
 import Pricing from '../components/Pricing';
 import PrivacyModal from '../components/PrivacyModal';
@@ -18,8 +19,8 @@ export default function AboutPage() {
     '@type': 'Person',
     name: personalInfo.name,
     jobTitle: personalInfo.role,
-    url: 'https://rehanayaz.com/about',
-    image: 'https://rehanayaz.com/assets/images/about/rehan/banner.webp',
+    url: siteUrl('/about'),
+    image: siteUrl('/assets/images/about/rehan/banner.webp'),
     description,
     sameAs: [personalInfo.social.facebook, personalInfo.social.linkedin, personalInfo.social.github, personalInfo.whatsappUrl],
   };

@@ -3,109 +3,11 @@
  * @description Direct contact section with custom accessible selects, responsive form grid,
  * and standardized dual-class naming convention (ra-*).
  */
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
+import CustomSelect from './ContactSelect.jsx';
 import ButtonLabel from "./ButtonLabel";
 import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
-function CustomSelect({ name, id, placeholder, options, value, onChange }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    const handlePointerDown = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setIsOpen(false);
-      }
-    };
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setIsOpen(false);
-    };
-
-    if (isOpen) {
-      document.addEventListener('pointerdown', handlePointerDown);
-      document.addEventListener('keydown', handleKeyDown);
-    }
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen]);
-
-  const selectedOption = options.find((opt) => opt.value === value);
-
-  return (
-    <div className="ra-custom-select-wrapper custom-select-wrapper" ref={containerRef}>
-      <input type="hidden" name={name} id={id} value={value} />
-      <button
-        type="button"
-        className={`ra-custom-select-trigger custom-select-trigger ${isOpen ? 'is-open' : ''}`}
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-haspopup="listbox"
-        aria-expanded={isOpen}
-      >
-        <span className={`ra-selected-text selected-text ${!selectedOption ? 'is-placeholder' : ''}`}>
-          {selectedOption ? selectedOption.label : placeholder}
-        </span>
-        <svg
-          className="ra-chevron-icon chevron-icon"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M6 9L12 15L18 9"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
-
-      {isOpen && (
-        <ul className="ra-custom-select-dropdown custom-select-dropdown" role="listbox">
-          {options.map((opt) => {
-            const isSelected = opt.value === value;
-            return (
-              <li
-                key={opt.value}
-                role="option"
-                aria-selected={isSelected}
-                className={`ra-custom-select-option custom-select-option ${isSelected ? 'is-selected' : ''}`}
-                onClick={() => {
-                  onChange(opt.value);
-                  setIsOpen(false);
-                }}
-              >
-                <span>{opt.label}</span>
-                {isSelected && (
-                  <svg
-                    className="ra-check-icon check-icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M20 6L9 17L4 12"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
-  );
-}
 
 export default function Contact(props) {
   const copy = useSiteSection('Contact');
@@ -189,6 +91,7 @@ export default function Contact(props) {
                             type="text"
                             name="username"
                             autoComplete="name"
+                            aria-label={copy.textEnterName}
                             className="ra-input-fiels input-fiels"
                             placeholder={copy.textEnterName}
                             required
@@ -201,6 +104,7 @@ export default function Contact(props) {
                             type="email"
                             name="email"
                             autoComplete="email"
+                            aria-label={copy.textEnterEmailAddress}
                             className="ra-input-fiels input-fiels"
                             placeholder={copy.textEnterEmailAddress}
                             required

@@ -12,8 +12,10 @@
 import React from 'react';
 import ButtonLabel from "../components/ButtonLabel";
 import FormattedText from '../components/FormattedText.jsx';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
+import Error404 from '../components/Error404.jsx';
+import { siteUrl, socialImageUrl } from '../data/site-seo.js';
 import ContactCtaSection from '../components/ContactCtaSection';
 import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
@@ -25,25 +27,30 @@ export default function BlogDetailPage() {
   const currentPost = blogs[blogIndex];
 
   if (!currentPost) {
-    return <Navigate to={copy.linkBlog} replace />;
+    return <Error404 />;
   }
 
   const article = currentPost.body;
   const nextPost = blogs[(blogIndex + 1) % blogs.length];
   const recentPosts = blogs.filter((b) => b.id !== currentPost.id).slice(0, 3);
+  const date = currentPost.date || '';
+  const dateTime = /^(?:\d{4}-\d{2}-\d{2}|[A-Za-z]+ \d{1,2}, \d{4})$/.test(date)
+    ? Date.parse(date.includes(',') ? `${date} UTC` : date)
+    : NaN;
 
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: currentPost.title,
     description: currentPost.excerpt,
-    datePublished: '2026-11-01',
+    ...(Number.isFinite(dateTime) && { datePublished: new Date(dateTime).toISOString().slice(0, 10) }),
+    image: socialImageUrl(currentPost.coverImg),
     author: {
       '@type': 'Person',
-      name: personalInfo.name,
-      image: 'https://rehanayaz.com/assets/images/header/mens.webp',
+      name: currentPost.author || personalInfo.name,
+      image: siteUrl('/assets/images/header/mens.webp'),
     },
-    url: `https://rehanayaz.com/blog/${currentPost.slug}`,
+    url: siteUrl(`/blog/${currentPost.slug}`),
   };
 
   return (

@@ -12,6 +12,7 @@ import React, { useState } from 'react';
 import ButtonLabel from "../components/ButtonLabel";
 import { Link } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
+import { siteUrl } from '../data/site-seo.js';
 import ContactCtaSection from '../components/ContactCtaSection';
 import { useSiteSection, useSiteContent } from '../data/SiteContent.jsx';
 
@@ -39,7 +40,7 @@ export default function BlogPage() {
     name: 'Technical Web Development Articles by Rehan Ayaz',
     description:
       'Technical insights on React, Next.js, Headless WordPress, Core Web Vitals, and AI Engineering.',
-    url: 'https://rehanayaz.com/blog',
+    url: siteUrl('/blog'),
     author: {
       '@type': 'Person',
       name: personalInfo.name,
@@ -53,7 +54,7 @@ export default function BlogPage() {
         '@type': 'Person',
         name: personalInfo.name,
       },
-      url: `https://rehanayaz.com/blog/${post.slug}`,
+      url: siteUrl(`/blog/${post.slug}`),
     })),
   };
 

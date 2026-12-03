@@ -25,9 +25,8 @@ export default function PricingPage() {
 
   const pricingSchema = {
     '@context': 'https://schema.org',
-    '@type': 'PriceSpecification',
+    '@type': 'WebPage',
     name: 'Rehan Ayaz Web Development & Engineering Packages',
-    priceCurrency: 'USD',
     description: 'Transparent hourly and milestone development pricing for startups and businesses.',
   };
 

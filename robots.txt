@@ -1,8 +1,6 @@
 # robots.txt for Rehan Ayaz Portfolio
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /dashboard/
 Disallow: /*.bak$
 Disallow: /*.sql$
 Disallow: /SEO_GUIDELINES.md

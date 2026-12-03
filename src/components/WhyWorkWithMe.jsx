@@ -1,5 +1,7 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { useSiteContent, useSiteSection } from '../data/SiteContent.jsx';
+
+const useMeasurementEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
  * @file WhyWorkWithMe.jsx
@@ -12,7 +14,7 @@ export default function WhyWorkWithMe() {
   const headingRef = useRef(null);
   const imageRef = useRef(null);
 
-  useLayoutEffect(() => {
+  useMeasurementEffect(() => {
     const heading = headingRef.current;
     const image = imageRef.current;
 

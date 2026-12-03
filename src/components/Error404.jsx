@@ -8,10 +8,12 @@ import React from 'react';
 import ButtonLabel from "./ButtonLabel";
 import Header from './Header';
 import Footer from './Footer';
+import { notFoundMetadata, usePageMetadata } from './PageMetadata.jsx';
 import { useSiteSection } from '../data/SiteContent.jsx';
 
 export default function Error404({ onOpenTerms, onOpenPrivacy }) {
   const copy = useSiteSection('Error404');
+  usePageMetadata(notFoundMetadata);
   return (
     <>
       <Header />
